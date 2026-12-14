@@ -1,0 +1,4 @@
+# Other people's forks to mirror into branches of this repo.
+# Format: <owner> <their-branch>   -> mirrored to branch <owner>/<their-branch>
+LordixDemon main
+LeCod101 fix/strip-quality-report
