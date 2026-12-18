@@ -1,5 +1,6 @@
 # 🎨 Nano Banana 3 Pixel Character Craft **V2** (`nb3-pixel-character-craft`)
 
+> **Part of the [☕ Pixel Barista](https://github.com/cayden970207/pixel-barista) curated pixel-art game craft collection.**  
 > **V2 (`v2.0.1`) — Now Supporting 3 Camera Perspectives: Isometric 8-Dir (`iso8`) · Top-Down 4-Dir (`topdown4`) · 🆕 2D Side-Scroller Chibi (`side2`, MapleStory Style)!**  
 > **Pick a Studio Style Starter → Restyle into Your Character in Nano Banana 3 → Stamp onto 100% Clean-Room CC0 2-Bone IK Mannequins → Native-Pitch Extract & Auto-Mirror into a Game-Ready Sprite Sheet for Godot 4 / Unity / Phaser 3 / RPG Maker.**  
 > **V2 重磅升级：新增「2D 横版萌系视角（`side2` / 冒险岛风格）」——头身解耦 + 1px 对称轻弹步态 + 原生像素步距自动提取器，只需 1 次 1×4 生图即可自动镜像出左右双向完整行走动画！**
@@ -237,6 +238,14 @@ nb3-pixel-character-craft/
 └── viewer/
     └── index.html                 # Interactive integer-zoom live previewer + WASD playable sandbox
 ```
+
+---
+
+## ☕ Complete the Pipeline with Pixel Barista
+
+- 🏛️ **Isometric Pixel Scenes**: [`nb3-pixel-scene-craft`](https://github.com/cayden970207/nb3-pixel-scene-craft) (3D Greybox & Pure-2D → `5.25×` Hand-Pixeled Scenes)
+- 🌊 **Living Water & 2.5D Playable Layers**: [`pixel-water-and-25d-layers`](https://github.com/cayden970207/pixel-water-and-25d-layers) (Godot 4 & Web Canvas2D stepped water shaders + walk/depth maps)
+- ☕ **Full Collection Index**: [`pixel-barista`](https://github.com/cayden970207/pixel-barista)
 
 ---
 
