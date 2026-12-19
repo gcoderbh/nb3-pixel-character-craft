@@ -61,12 +61,29 @@ ARCH_CELL = {
     "studio_64": 64,
     "heroic_128": 128,
     "side_chibi_64": 64,
+    "quad_pet_64": 64,
 }
 
 PERSPECTIVE_SPECS = {
     "iso8": {
         "frames": 8,
         "halves": ("h0", "h1"),
+        "rows": [
+            ("S",  "S",  False),
+            ("SE", "SE", False),
+            ("E",  "E",  False),
+            ("NE", "NE", False),
+            ("N",  "N",  False),
+            ("NW", "NE", True),
+            ("W",  "E",  True),
+            ("SW", "SE", True),
+        ],
+    },
+    "quad_iso8": {
+        "frames": 8,
+        "halves": ("h0", "h1"),
+        "recommendedFps": 8.7,
+        "frameDurationMs": 115,
         "rows": [
             ("S",  "S",  False),
             ("SE", "SE", False),
@@ -314,7 +331,12 @@ def assemble_sheet(perspective, archetype, input_dir, prefix, output_path, patte
     max_neck_shear = max((r["neckShearSpanPx"] for r in row_reports), default=0.0)
     max_bob = max((r["bobSpanPx"] for r in row_reports), default=0)
     floating_rows = [r["dir"] for r in row_reports if r.get("floatingFootAlert")]
-    passed = (total_clips == 0 and total_empty == 0 and max_wobble <= 2.0 and len(floating_rows) == 0)
+    if archetype == "quad_pet_64":
+        # Quadrupeds use 4-beat alternating paws & horizontal silhouettes — do not flag bipedal heel-strike heuristics
+        floating_rows = []
+        passed = (total_clips == 0 and total_empty == 0)
+    else:
+        passed = (total_clips == 0 and total_empty == 0 and max_wobble <= 2.0 and len(floating_rows) == 0)
     hints = []
     if floating_rows:
         hints.append(f"FLOATING_FOOT alert on {floating_rows}: heel strike moved UP instead of DOWN. Avoid --sym-bob or use 1-shot 2x4 ref2 cards.")

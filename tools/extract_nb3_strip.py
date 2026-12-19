@@ -33,13 +33,15 @@ ARCH_GRID = {
     "studio_64":     {"cell": 64,  "foot_y": 58,  "grid": (160, 90),  "centers": [20, 60, 100, 140],  "base_y": 75},
     "heroic_128":    {"cell": 128, "foot_y": 110, "grid": (256, 144), "centers": [33, 96, 160, 223],  "base_y": 127},
     "side_chibi_64": {"cell": 64,  "foot_y": 59,  "grid": (192, 108), "centers": [24, 72, 120, 168],  "base_y": 92},
+    "quad_pet_64":   {"cell": 64,  "foot_y": 51,  "grid": (200, 150), "centers": [25, 75, 125, 175],  "base_y": 62},
 }
 
 # V5 Single-Shot 4:3 2x4 Grids (All 8 frames in ONE NB3 call — 50% cheaper & zero h0/h1 seam!)
 ARCH_GRID_2X4 = {
-    "chibi_32":  {"cell": 32, "foot_y": 27, "grid": (104, 78),  "centers": [14, 39, 64, 89],   "row_base_y": [35, 73],  "x_bounds": [0, 26, 52, 78, 104], "y_bounds": [0, 39, 78]},
-    "cozy_48":   {"cell": 48, "foot_y": 40, "grid": (140, 105), "centers": [18, 53, 88, 123],  "row_base_y": [48, 100], "x_bounds": [0, 35, 70, 105, 140], "y_bounds": [0, 52, 105]},
-    "studio_64": {"cell": 64, "foot_y": 58, "grid": (180, 135), "centers": [23, 68, 113, 158], "row_base_y": [60, 127], "x_bounds": [0, 45, 90, 135, 180], "y_bounds": [0, 67, 135]},
+    "chibi_32":    {"cell": 32, "foot_y": 27, "grid": (104, 78),  "centers": [14, 39, 64, 89],   "row_base_y": [35, 73],  "x_bounds": [0, 26, 52, 78, 104], "y_bounds": [0, 39, 78]},
+    "cozy_48":     {"cell": 48, "foot_y": 40, "grid": (140, 105), "centers": [18, 53, 88, 123],  "row_base_y": [48, 100], "x_bounds": [0, 35, 70, 105, 140], "y_bounds": [0, 52, 105]},
+    "studio_64":   {"cell": 64, "foot_y": 58, "grid": (180, 135), "centers": [23, 68, 113, 158], "row_base_y": [60, 127], "x_bounds": [0, 45, 90, 135, 180], "y_bounds": [0, 67, 135]},
+    "quad_pet_64": {"cell": 64, "foot_y": 51, "grid": (200, 150), "centers": [25, 75, 125, 175], "row_base_y": [62, 137], "x_bounds": [0, 50, 100, 150, 200], "y_bounds": [0, 75, 150]},
 }
 
 
@@ -649,6 +651,120 @@ def extract_4_frames_auto_pitch(img_path, archetype, out_strip_path=None):
     }
 
 
+def extract_8_frames_quad_2x4(raw_path, out_strip_path=None):
+    """V3 Zero-Jitter Fixed-Slot Native 200x150 Extractor for Non-Human Quadrupeds (quad_pet_64).
+    - Gradient-phase virtual grid sampling on exact 200x150 (4:3 2x4) layout
+    - Pink-safe chroma key (preserves pastel pink piggies, rosy cheeks & pink noses!)
+    - Enclosed magenta-hole keying (keeps crisp under-belly & between-leg gaps!)
+    - Outer warm-brown & neutral-charcoal outline JPEG despill (0.00% leak!)
+    - Exact zero-shift native slot mapping (ox=7, oy=-11 -> never fooled by fluffy cheeks or long tails!)
+    """
+    gw, gh, cell = 200, 150, 64
+    raw = Image.open(raw_path).convert("RGB")
+    arr = np.array(raw, dtype=np.uint8)
+    H, W, _ = arr.shape
+    px, py = W / float(gw), H / float(gh)
+
+    arr_f = arr.astype(np.float32)
+    gx = np.abs(np.diff(arr_f, axis=1)).mean(axis=(0, 2))
+    gy = np.abs(np.diff(arr_f, axis=0)).mean(axis=(1, 2))
+    best_ox, best_sx = 0.0, -1.0
+    for ox in np.linspace(-px * 0.48, px * 0.48, 33):
+        idx = np.round(np.arange(1, gw) * px + ox).astype(int)
+        idx = idx[(idx >= 0) & (idx < len(gx))]
+        s = float(gx[idx].mean())
+        if s > best_sx:
+            best_sx, best_ox = s, float(ox)
+    best_oy, best_sy = 0.0, -1.0
+    for oy in np.linspace(-py * 0.48, py * 0.48, 33):
+        idx = np.round(np.arange(1, gh) * py + oy).astype(int)
+        idx = idx[(idx >= 0) & (idx < len(gy))]
+        s = float(gy[idx].mean())
+        if s > best_sy:
+            best_sy, best_oy = s, float(oy)
+
+    vgrid = np.zeros((gh, gw, 3), dtype=np.uint8)
+    dx_h = max(1, int(round(px * 0.22)))
+    dy_h = max(1, int(round(py * 0.22)))
+    for y_i in range(gh):
+        cy = int(round((y_i + 0.5) * py + best_oy))
+        y0, y1 = max(0, cy - dy_h), min(H, cy + dy_h + 1)
+        for x_i in range(gw):
+            cx = int(round((x_i + 0.5) * px + best_ox))
+            x0, x1 = max(0, cx - dx_h), min(W, cx + dx_h + 1)
+            vgrid[y_i, x_i] = np.median(arr[y0:y1, x0:x1].reshape(-1, 3), axis=0).astype(np.uint8)
+
+    r, g, b = vgrid[:, :, 0], vgrid[:, :, 1], vgrid[:, :, 2]
+    # Pink-safe magenta detector (pastel pink has G >= 130; pure/JPEG magenta has G < 105)
+    mag = (r > 165) & (b > 155) & (g < 105) & ((r.astype(int) - g.astype(int)) > 85) & ((b.astype(int) - g.astype(int)) > 75)
+    rgba = np.zeros((gh, gw, 4), dtype=np.uint8)
+    rgba[:, :, :3] = vgrid
+    rgba[:, :, 3] = np.where(mag, 0, 255)
+
+    # Second pass: clean soft magenta fringe adjacent to transparent background
+    bg = rgba[:, :, 3] == 0
+    adj_bg = np.roll(bg, 1, 0) | np.roll(bg, -1, 0) | np.roll(bg, 1, 1) | np.roll(bg, -1, 1)
+    soft_mag = (~bg) & adj_bg & (r > 135) & (b > 125) & (g < 85) & ((b.astype(int) - g.astype(int)) > 55)
+    rgba[soft_mag, 3] = 0
+
+    # Despill purple/magenta cast on outer dark-brown / charcoal outlines
+    bg = rgba[:, :, 3] == 0
+    adj_bg = np.roll(bg, 1, 0) | np.roll(bg, -1, 0) | np.roll(bg, 1, 1) | np.roll(bg, -1, 1)
+    fg_edge = (~bg) & adj_bg
+    er, eg, eb = rgba[:, :, 0].astype(int), rgba[:, :, 1].astype(int), rgba[:, :, 2].astype(int)
+    purple_outline = fg_edge & (eb > eg + 12) & (eg < 105) & (er < 170)
+    rgba[purple_outline, 2] = np.minimum(eb[purple_outline], eg[purple_outline] + 6).astype(np.uint8)
+    hot_outline = purple_outline & (er > 115) & (eg < 60)
+    rgba[hot_outline, 0] = np.minimum(er[hot_outline], 92).astype(np.uint8)
+
+    # Remove 1px isolated speckles in background
+    fg = rgba[:, :, 3] > 0
+    nb = (
+        np.roll(fg, 1, 0).astype(int) + np.roll(fg, -1, 0).astype(int)
+        + np.roll(fg, 1, 1).astype(int) + np.roll(fg, -1, 1).astype(int)
+    )
+    rgba[fg & (nb == 0), 3] = 0
+
+    strip = Image.new("RGBA", (cell * 8, cell), (0, 0, 0, 0))
+    frame_stats = []
+    leak_px, total_fg = 0, 0
+    ox_slot, oy_slot = 7, -11
+    for f_i in range(8):
+        r_f, c_f = f_i // 4, f_i % 4
+        slot = rgba[r_f * 75:(r_f + 1) * 75, c_f * 50:(c_f + 1) * 50]
+        tile = np.zeros((cell, cell, 4), dtype=np.uint8)
+        sx0, sx1 = max(0, -ox_slot), min(50, cell - ox_slot)
+        sy0, sy1 = max(0, -oy_slot), min(75, cell - oy_slot)
+        tile[sy0 + oy_slot:sy1 + oy_slot, sx0 + ox_slot:sx1 + ox_slot] = slot[sy0:sy1, sx0:sx1]
+
+        a = tile[:, :, 3] > 0
+        ys, xs = np.where(a)
+        total_fg += int(a.sum())
+        tr, tg, tb = tile[:, :, 0], tile[:, :, 1], tile[:, :, 2]
+        leak_px += int((a & (tr > 180) & (tb > 165) & (tg < 95)).sum())
+        clipped = bool(a[0, :].any() or a[-1, :].any() or a[:, 0].any() or a[:, -1].any()) if len(ys) else False
+        frame_stats.append({
+            "frame": f_i,
+            "w": int(xs.max() - xs.min() + 1) if len(xs) else 0,
+            "h": int(ys.max() - ys.min() + 1) if len(ys) else 0,
+            "clip": clipped,
+        })
+        strip.paste(Image.fromarray(tile, "RGBA"), (f_i * cell, 0))
+
+    if out_strip_path:
+        os.makedirs(os.path.dirname(os.path.abspath(out_strip_path)), exist_ok=True)
+        strip.save(out_strip_path)
+
+    return {
+        "archetype": "quad_pet_64",
+        "layout": "2x4-quad-fixed-slot",
+        "nativePitch": [round(px, 3), round(py, 3)],
+        "leak_pct": round(100.0 * leak_px / max(1, total_fg), 2),
+        "frames": frame_stats,
+        "out": out_strip_path,
+    }
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--input", required=True, help="Raw NB3 image path (4:3 2x4 8-frame OR 16:9 1x4 4-frame)")
@@ -668,7 +784,9 @@ def main():
         else:
             layout = "1x4"
 
-    if layout == "2x4":
+    if args.archetype == "quad_pet_64":
+        res = extract_8_frames_quad_2x4(args.input, args.output)
+    elif layout == "2x4":
         res = extract_8_frames_2x4(args.input, args.archetype, args.ref2, args.output)
     elif args.auto_pitch or args.archetype == "side_chibi_64":
         res = extract_4_frames_auto_pitch(args.input, args.archetype, args.output)

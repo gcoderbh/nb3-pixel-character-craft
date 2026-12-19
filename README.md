@@ -1,28 +1,47 @@
-# 🎨 Nano Banana 3 Pixel Character Craft **V2** (`nb3-pixel-character-craft`)
+# 🎨 Nano Banana 3 Pixel Character Craft **V3** (`nb3-pixel-character-craft`)
 
 > **Part of the [☕ Pixel Barista](https://github.com/cayden970207/pixel-barista) curated pixel-art game craft collection.**  
-> **V2 (`v2.0.1`) — Now Supporting 3 Camera Perspectives: Isometric 8-Dir (`iso8`) · Top-Down 4-Dir (`topdown4`) · 🆕 2D Side-Scroller Chibi (`side2`, MapleStory Style)!**  
-> **Pick a Studio Style Starter → Restyle into Your Character in Nano Banana 3 → Stamp onto 100% Clean-Room CC0 2-Bone IK Mannequins → Native-Pitch Extract & Auto-Mirror into a Game-Ready Sprite Sheet for Godot 4 / Unity / Phaser 3 / RPG Maker.**  
-> **V2 重磅升级：新增「2D 横版萌系视角（`side2` / 冒险岛风格）」——头身解耦 + 1px 对称轻弹步态 + 原生像素步距自动提取器，只需 1 次 1×4 生图即可自动镜像出左右双向完整行走动画！**
+> **V3 (`v3.0.0`) — Now Supporting Humanoids AND 🆕 Non-Human Parametric 8-Dir Quadruped Pets (`quad_iso8` — Dogs, Cats, Teacup Piggies, Spirit Foxes + Live Agent Anatomy Sliders!) alongside `iso8` · `topdown4` · `side2` (MapleStory Style)!**  
+> **Pick a Studio Style Starter → Restyle into Your Character or Pet in Nano Banana 3 → Stamp onto 100% Clean-Room CC0 2-Bone IK Mannequins → Native-Pitch Extract & Auto-Mirror into a Game-Ready Sprite Sheet for Godot 4 / Unity / Phaser 3 / RPG Maker.**  
+> **V3 重磅升级：正式迈入「非人类 8 向像素生物」时代！新增参数化四足 4-Leg 2-Bone IK 引擎（内置 `cat_chibi` / `dog_shiba` / `teacup_piggy` / `fox_spirit` 四大物种白模），并支持 Agent 按物种特征实时调参（头身比/身长/胖瘦/腿长/吻部/耳/尾）1 秒现算专属白模，彻底告别“猫套狗骨架、宠物猪变农场猪”！**
 
 ---
 
-## 🆕 What's New in **V2** (`v2.0.1`)?
+## 🐾 What's New in **V3** (`v3.0.0`)?
 
-1. **🍄 New 3rd Camera Perspective — `side2` 2D Side-Scroller Chibi (`side_chibi_64`, MapleStory Style)**:
-   - **Decoupled Head & Body Kinematics**: Cute `24°` 3/4 face (both big glossy eyes clearly visible) paired with a flat `72°` 2D side-scroller body (`pitch = 0`, flat horizontal shoes locked on `y = 58–59`).
-   - **Authentic Symmetric `1px` Bounce (`180ms/frame`) & Protruding Chubby Hands**: `f0 / f2` lift `+1px` with BOTH hands clearly outside hair/clothes so dark outfits or long wavy hair never bury the front fist; `f1 / f3` drop `-1px` into crisp horizontal scissor strides.
-   - **4 Full CC0 Action Cycles**: `idle`, `walk`, `run`, `jump` (`256×128` R+L sheets + `192×108` → `2560×1440` `1×4` NB3 cards + `1024×1024` `ref_pose_idle_R.png`).
-   - **Ultra-Low Cost**: **ONLY 1 NB3 `1×4` call** generates a complete Left + Right cycle (`L` auto-mirrored from `R`!).
-2. **🔬 V2 Native-Pitch Auto-Extractor (`--auto-pitch`)**:
-   - Gradient autocorrelation detects NB3's exact rendered virtual-pixel block size automatically (`6.99×` / `7.15×` / `8.39×`, zero doubled outlines!), plus strict per-slot clamping (prevents wide curly hair neighbor bleed), enclosed magenta-hole keying, and outer black/warm outline JPEG despill (**`0.00%` leak**, **`< 1%` head pixel boil**).
-3. **🦴 V5.3 Rock-Solid Head + `S / N` Symmetry + True `59px` `studio_64` Parity (`iso8` / `topdown4`)**:
-   - Single-shot `4:3 2×4` cards halve generation calls (`5 calls` for full 8-dir `iso8`, `3 calls` for full 4-dir `topdown4`), eliminate `h0/h1` seam drift, keep `studio_64` at full `56–59px` parity with the Style Starters, and fix straight-plank / far-arm kinematics across all 1,152 isometric & top-down frames.
-   - **`v2.0.1` (`V5.3`) Mannequin Upgrade**: Added symmetric `1px` arm-torso & inner-thigh creases on front (`S`) & back (`N`) views, balanced `S / N` stride foreshortening, and eliminated lateral `hip_sway` + oscillating head-lean jitter so **horizontal head & eye wobble is strictly `0.00px`** across all walk & run cycles (while keeping natural `1–2px` vertical stride bounce).
+1. **🐾 Non-Human 8-Direction Parametric Quadruped Suite (`quad_iso8` / `quad_pet_64`)**:
+   - **True 4-Leg 2-Bone IK Quadruped Gait Engine (`tools/build_quad_mannequins.py`)**: Classic **4-beat lateral walk (`RR → RF → LR → LF`)** with straight weight-bearing front stance, realistic **forward-bent lifting front wrists (`>`)**, smooth digitigrade hind extension, `0.00px` horizontal head/eye wobble, playful bounding gallop (`run`), and wagging-tail breathing (`idle`).
+   - **4 Bundled CC0 Species Presets (12 new sheets · 768 frames · `0` clips)**:
+     - **`cat_chibi`**: Flat mochi face (zero dog snout!), plump fluffy body, dainty paws, long 4-segment J-curved swaying cat tail.
+     - **`dog_shiba`**: Protruding cute dog muzzle, upright pointed ears, sturdy legs, raised curled/wagging tail.
+     - **`teacup_piggy`**: Big chibi baby head, compact round potato body, ultra-short `5px` baby trotters, wide button snout, floppy ears, springy curly corkscrew pigtail.
+     - **`fox_spirit`**: Sleek pointed snout, tall fox ears, agile legs, extra-long plush sweeping fox tail.
+   - **🎛️ Live Agent-Adaptive Anatomy Sliders CLI**: Pass `--head-scale`, `--body-length`, `--body-chub`, `--leg-length`, `--muzzle-scale`, `--ear-scale`, `--tail-scale` to compile a custom-fitted 8-dir CC0 rig for **ANY** 4-legged animal (corgis, lop bunnies, munchkin cats, baby deer!) in 1 second!
+   - **Same 37.5% Cost Savings**: Generate **ONLY 5 canonical `4:3 2×4` directions (`S, SE, E, NE, N`)** → auto-mirror `NW, W, SW`!
+2. **🔬 V3 Zero-Jitter Fixed-Slot `200×150` Extractor + Pink-Safe Chroma Key**:
+   - `extract_nb3_strip.py --archetype quad_pet_64` preserves pastel-pink piggies & rosy cheeks cleanly (`0.00%` magenta leak, `0` clips), clears enclosed belly/between-leg gaps, and uses exact zero-shift native slot mapping so fluffy cheeks & long tails never trigger artificial wobble!
+3. **⭐ 3 New Clean-Room Quadruped Style Starters**: Bundled in `starters/quad_pet_64/` (`shiba_inu`, `calico_cat`, `teacup_piggy` — 1:1 transparent PNG + `512×512 #FF00FF` NB3 cards).
 
 ---
 
-## 🍄 1. V2 Highlight — 2D Side-Scroller Chibi Suite (`side2` / `side_chibi_64`)
+## 🐾 1. V3 Highlight — Non-Human Parametric Quadrupeds (`quad_iso8` / `quad_pet_64`)
+
+### 1 Procedural CC0 Engine → 4 Distinct Animal Morphs (`cat_chibi` · `dog_shiba` · `teacup_piggy` · `fox_spirit`)
+![V3 CC0 Parametric Quadruped Species Mannequins](./samples/gifs/demo_quad_species_mannequins.gif)
+
+### Multi-Species Live NB3 Proof (**`0.00%` Leak** · **`0` Clips** · True 4-Beat Walk · Pink-Safe Chroma Key)
+Watch **1 single CC0 quadruped engine** produce a Golden Shiba Inu, a Round Fluffy Calico Cat, and a Squishy Teacup Pet Piggy — each preserving its authentic species anatomy!
+
+![V3 Non-Human Quadruped Trio Live Showcase](./samples/gifs/demo_quad_pets_showcase.gif)
+
+### Why Agent-Adaptive Anatomy Sliders Matter: Farm Piggy vs. Teacup Pet Piggy
+When a user asks for a cute teacup pet piggy, the Agent automatically dials `--head-scale 1.14 --body-length 0.72 --leg-length 0.62 --tail curly_loop` to synthesize a compact baby-piggy rig in 1 second before calling NB3:
+
+![V3 Agent-Adaptive Rig Sliders Proof: Farm Pig vs Teacup Pet Piggy](./samples/gifs/demo_quad_piggy_morph_ab.gif)
+
+---
+
+## 🍄 2. V2 Highlight — 2D Side-Scroller Chibi Suite (`side2` / `side_chibi_64`)
 
 ### 100% Clean-Room CC0 4-Cycle Mannequins (`Idle · Walk · Run · Jump`)
 ![V2 CC0 2D Side-Scroller Chibi Mannequins](./samples/gifs/demo_side2_mannequin_cycles.gif)
@@ -36,18 +55,18 @@ Notice how passing one verified `side2` sprite as the **Art Style Master** locks
 
 ---
 
-## 📦 What's Included in V2? / 你安装后会拿到什么？
+## 📦 What's Included in V3? / 你安装后会拿到什么？
 
 Everything below is **100% clean-room original**, bundled right inside this repository (procedural CC0 mannequins, zero 3D-to-pixel blur, ready for commercial indie games):
 
-| Module | What You Get in V2 | License |
+| Module | What You Get in V3 | License |
 |---|---|---|
-| **⭐ `starters/`** | **12 Studio-Grade Style Starters** (`4 archetypes × 3 art styles` + 2 bonus Xianxia `64×64` starters), each with a 1:1 transparent pixel PNG, a ready-to-drop `512×512 #FF00FF` NB3 card, and a copyable restyle prompt | **CC0-1.0** |
-| **🦴 `mannequins/`** | **28 Procedural CC0 2-Bone IK Mannequin Sheets (1,184 frames total, zero clipping)** covering **Isometric 8-Dir (`iso8`)** + **Top-Down 4-Dir (`topdown4`)** (`V5.2` 8-frame `idle/walk/run`) + **🆕 2D Side-Scroller (`side2` / `side_chibi_64`, 4-frame `idle/walk/run/jump`)**, plus **72 Single-Shot `4:3 2×4` cards** and **`16:9 1×4` cards** | **CC0-1.0** |
+| **⭐ `starters/`** | **15 Studio-Grade Style Starters** (`12 humanoid: 4 archetypes × 3 styles` + **`3 V3 quadruped pets: Shiba Inu, Calico Cat, Teacup Pet Piggy`** + 2 bonus Xianxia `64×64` starters), each with a 1:1 transparent PNG & ready-to-drop `512×512 #FF00FF` NB3 card | **CC0-1.0** |
+| **🦴 `mannequins/`** | **40 Procedural CC0 2-Bone IK Mannequin Sheets (1,952 frames total, `0` clipping!)** covering **Humanoid `iso8` + `topdown4`** (`V5.3` 24 sheets), **2D Side-Scroller `side2`** (`side_chibi_64`, 4 sheets), AND **🆕 V3 Parametric Quadruped `quad_iso8`** (`cat_chibi / dog_shiba / teacup_piggy / fox_spirit`, 12 sheets + 60 `200×150` `2×4` cards!) | **CC0-1.0** |
 | **🎭 `mannequins/actions/`** | **14 Universal Everyday NPC Action Skeletons** (`studio_64`, 2-dir & 4-dir, 4-frame loops — sleeping, tea-toasting, eating, chatting, arguing, bowing, clapping, waving, stretching, etc.) with strict `propScope` rules (zero furniture baked in!) | **CC0-1.0** |
-| **🛠️ `tools/`** | **5 Zero-Setup Python CLI Scripts** (`uv run --with pillow --with numpy`): V5.2 `iso8`/`topdown4` generator (`build_mannequin_library.py`), **🆕 V2 `side2` generator (`build_side2_mannequins.py`)**, V2 native-pitch `--auto-pitch` + `2×4`/`1×4` extractor (`extract_nb3_strip.py`), rigid head/hat stabilizer & gait physics QC (`stabilize_strip.py`), and one-click auto-mirroring sheet assembler (`assemble_sheet.py`) | **MIT** |
-| **📖 `SKILL.md` & `references/`** | **Full V2 Agent Runbook** (4-question onboarding, Pilot Gate anti-waste brake, Mode A Auto + Mode B Zero-API Web Relay), battle-tested NB3 prompt cookbook (`prompt-templates.md`, incl. **Templates S1/S2** for `side2`), and Godot 4 / Unity / Phaser 3 / RPG Maker import cheat sheet (`engine-import-guide.md`) | **MIT** |
-| **🖥️ `viewer/index.html`** | **Interactive Local Browser Viewer** with strict integer pixel scaling, 12-starter prompt copier, 8-dir compass inspector, **V2 `side2` showcase**, and a **live WASD playable Top-Down 4-dir courtyard sandbox** | **MIT** |
+| **🛠️ `tools/`** | **6 Zero-Setup Python CLI Scripts** (`uv run --with pillow --with numpy`): V5.3 humanoid generator (`build_mannequin_library.py`), V2 `side2` generator (`build_side2_mannequins.py`), **🆕 V3 Agent-Adaptive Parametric Quadruped CLI (`build_quad_mannequins.py`)**, V3 native-pitch + pink-safe fixed-slot extractor (`extract_nb3_strip.py`), stabilizer & gait QC (`stabilize_strip.py`), and auto-mirroring sheet assembler (`assemble_sheet.py`) | **MIT** |
+| **📖 `SKILL.md` & `references/`** | **Full V3 Agent Runbook** (4-question onboarding, Pilot Gate, Agent-Adaptive Species Morph Protocol, Mode A Auto + Mode B Web Relay), battle-tested NB3 prompt cookbook (`prompt-templates.md`, incl. **Templates S1/S2 & Q1/Q2**), and Godot 4 / Unity / Phaser 3 / RPG Maker import cheat sheet (`engine-import-guide.md`) | **MIT** |
+| **🖥️ `viewer/index.html`** | **Interactive Local Browser Viewer** with strict integer pixel scaling, starter prompt copier, 8-dir compass inspector, V2 `side2` showcase, and playable WASD courtyard sandbox | **MIT** |
 
 ---
 
@@ -72,7 +91,8 @@ Never blindly upscale or downscale one skeleton! Each resolution tier and perspe
 | **`cozy_48`** | `iso8`, `topdown4` | `48×48` | `33–39px` | `~2.2` heads | Stardew Valley, Eastward, Moonlighter | **`4:3 2×4`** `140×105` (`16.5×`) ⭐ |
 | **`studio_64`** ⭐ | `iso8`, `topdown4` | `64×64` | `54–59px` | `~2.7` heads | Witchbrook, Sea of Stars, Chrono Trigger | **`4:3 2×4`** `180×135` (`12.8×`) ⭐ |
 | **`heroic_128`** | `iso8`, `topdown4` | `128×128` | `85–91px` | `~3.7` heads | Fire Emblem, Octopath HD, Castlevania | **`16:9 1×4`** `h0+h1` `256×144` (`10.6×`) ⭐ |
-| **`side_chibi_64`** 🆕 | **`side2`** | `64×64` | `54–58px` | `~1.8` heads | MapleStory, 2D Side-Scroller MMO/Platformer | **`16:9 1×4`** `192×108` (`13.3×`) ⭐ |
+| **`side_chibi_64`** | `side2` | `64×64` | `54–58px` | `~1.8` heads | MapleStory, 2D Side-Scroller MMO/Platformer | **`16:9 1×4`** `192×108` (`13.3×`) ⭐ |
+| **`quad_pet_64`** 🆕 | **`quad_iso8`** | `64×64` | `31–44px` | Parametric Morph | Cats, Dogs/Shibas, Teacup Piggies, Spirit Foxes, Custom 4-Leg Pets | **`4:3 2×4`** `200×150` (`11.5×`) ⭐ |
 
 ---
 

@@ -205,7 +205,58 @@ CRITICAL V2 side2 RULES:
 
 ---
 
-## 7. QC Metrics & Failure Recovery
+## 7. Template Q1 & Q2 (V3 NEW!) — Non-Human Parametric Quadrupeds (`quad_pet_64` / `quad_iso8`)
+
+**Always match the species mannequin first!** Use one of the 4 bundled presets (`cat_chibi`, `dog_shiba`, `teacup_piggy`, `fox_spirit`) or compile a custom Agent-adapted rig with `tools/build_quad_mannequins.py --preset <base> --head-scale ... --body-length ... --leg-length ... --out-dir ./pixel_chars/<char>/custom_rig`.
+
+### Template Q1 — Quadruped `ref1` Starter (`1:1`, `1K`)
+- **Image 1 (Art Style Master)**: `<SKILL_DIR>/starters/studio_64/jp_urban_nb3_card.png` (or `<SKILL_DIR>/starters/quad_pet_64/<species>_nb3_card.png`)
+- **Image 2 (Species Pose & Grid Lock)**: `<rig_dir>/ref1_pose_SE.png` (`512×512 #FF00FF`)
+
+```text
+Generate a 1:1 1K studio-grade hand-pixeled 2:1 isometric RPG pet sprite on a flat solid pure magenta (#FF00FF) background.
+
+Reference images:
+- Image 1 (Art Style Master ONLY — DO NOT draw a human): copy ONLY its exact cozy studio RPG pixel craftsmanship, warm dark-brown closed 1px pixel outlines, layered shading, and crisp square pixel blocks (zero anti-aliasing, zero blur).
+- Image 2 (Exact 2:1 Isometric SE 3/4 Species Proportions & Pixel Grid Lock): match the exact species proportions, virtual pixel block size inside the 64x64 grid, ear/muzzle/tail shape, and 4-leg stance. Do NOT copy Image 2's grey belly belt or dark-slate left-leg test coding!
+
+Subject to draw:
+- <YOUR CREATURE: e.g. plump Fluffy Calico Cat with flat round mochi face, golden eyes, long J-curved tricolor tail / Chibi Teacup Pink Piggy with 5px stubby hooves, button snout, sky-blue neckerchief with golden bell, curly corkscrew tail>.
+
+Strict rules:
+- Pure flat solid #FF00FF magenta background ONLY (zero shadow, zero grass, zero grid lines, zero text).
+- 100% hard-edged square pixel art matching Image 2's exact virtual pixel density (zero blur, zero mixels).
+```
+
+### Template Q2 — Quadruped Single-Shot 8-Frame `2×4` Walk / Run / Idle (`4:3`, `2K` · 5 Canonical Dirs = Full 8-Dir!)
+- **Image 1**: your verified `ref1` creature sprite
+- **Image 2**: `<rig_dir>/cards/ref2_<cycle>_<DIR>_2x4.png` (`200×150` virtual grid → `2200×1650`)
+
+```text
+Generate a 4:3 2K 2x4 (2 rows x 4 columns = 8 frames) crisp pixel-art sprite sheet on a flat solid pure magenta (#FF00FF) background.
+
+Reference images:
+- Image 1 (Exact Creature Design & Pixel Style Lock): keep this EXACT creature's markings, colors, accessories, eye style, fluffy volume, tail shape, warm 1px closed pixel outlines, and exact crisp square pixel density.
+- Image 2 (Exact 8-Frame Pose & Grid Layout Lock — Direction <DIR: S | SE | E | NE | N>): match all 8 poses (2 rows x 4 columns) at their exact slot coordinates, straight weight-bearing front stance legs, graceful forward-bent lifting front wrists, alternating hind steps, and wagging tail positions!
+  * IMPORTANT (POSE-CODING IGNORE & FLUFFY SILHOUETTE FREEDOM): Image 2's dark-slate far legs & mid-grey belly belt are ONLY pose-reference coding — DO NOT paint dark-slate legs or a grey waist belt! Use Image 1's true fur/skin markings (with subtle warmer/paler shading on far legs so all 4 legs read cleanly) and preserve Image 1's full fluffy cheeks, ears, and tail volume!
+
+Direction <DIR> specifics:
+- <S: Facing & walking straight toward viewer; both eyes/snout centered and rock-steady horizontally across all 8 frames.>
+- <SE: Walking down-right in 2:1 isometric 3/4 front-right view matching Image 1.>
+- <E: Right-facing side profile walking cleanly to the right; near eye, profile snout/muzzle, and full tail extending left.>
+- <NE / N: BACK VIEW ONLY walking away from camera — STRICTLY NO EYES, NO NOSE, NO FRONT FACE! Show cute back of head/ears, back markings, alternating rear paws, and wagging tail!>
+
+Strict rules:
+- Exact 2 rows x 4 columns layout matching Image 2 (zero borders, zero grid lines, zero text, zero ground shadows).
+- Pure flat solid #FF00FF magenta background everywhere around every creature.
+- 100% hard-edged square pixel art matching Image 1's exact virtual pixel density (zero blur, zero anti-aliasing).
+```
+
+> **Tip**: Extract every direction with `tools/extract_nb3_strip.py --archetype quad_pet_64` (pink-safe chroma key + zero-jitter fixed-slot `200×150` extraction!) and assemble all 8 directions with `tools/assemble_sheet.py --perspective quad_iso8 --archetype quad_pet_64` (**recommended playback: `115ms/frame` ≈ `8.7 FPS`**).
+
+---
+
+## 8. QC Metrics & Failure Recovery
 
 | Symptom | Metric Signal | Root Cause | Fix |
 |---|---|---|---|

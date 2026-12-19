@@ -1,5 +1,5 @@
 {
-  "version": "2.0",
+  "version": "3.0",
   "license": "CC0-1.0 Clean-Room Original",
   "starters": [
     {
@@ -205,6 +205,41 @@
       "actualH": 47,
       "sprite": "starters/studio_64/cn_xianxia_maple_starter.png",
       "nb3Card": "starters/studio_64/cn_xianxia_maple_nb3_card.png"
+    }
+  ],
+  "quadrupedStarters": [
+    {
+      "id": "quad_pet_64_shiba_inu",
+      "archetype": "quad_pet_64",
+      "speciesPreset": "dog_shiba",
+      "zhName": "金毛柴犬 (64×64 四足萌犬)",
+      "enName": "Golden Shiba Inu (quad_pet_64 / dog_shiba)",
+      "cell": 64,
+      "sprite": "starters/quad_pet_64/shiba_inu_1x.png",
+      "nb3Card": "starters/quad_pet_64/shiba_inu_nb3_card.png",
+      "iso8WalkRef2": "mannequins/quad_pet_64/dog_shiba/iso8/cards/ref2_walk_SE_2x4.png"
+    },
+    {
+      "id": "quad_pet_64_calico_cat",
+      "archetype": "quad_pet_64",
+      "speciesPreset": "cat_chibi",
+      "zhName": "圆润蓬松三花猫 (64×64 四足萌猫)",
+      "enName": "Fluffy Calico Cat (quad_pet_64 / cat_chibi)",
+      "cell": 64,
+      "sprite": "starters/quad_pet_64/calico_cat_1x.png",
+      "nb3Card": "starters/quad_pet_64/calico_cat_nb3_card.png",
+      "iso8WalkRef2": "mannequins/quad_pet_64/cat_chibi/iso8/cards/ref2_walk_SE_2x4.png"
+    },
+    {
+      "id": "quad_pet_64_teacup_piggy",
+      "archetype": "quad_pet_64",
+      "speciesPreset": "teacup_piggy",
+      "zhName": "茶杯粉嫩小香猪 (64×64 四足宠物猪)",
+      "enName": "Chibi Teacup Pet Piggy (quad_pet_64 / teacup_piggy)",
+      "cell": 64,
+      "sprite": "starters/quad_pet_64/teacup_piggy_1x.png",
+      "nb3Card": "starters/quad_pet_64/teacup_piggy_nb3_card.png",
+      "iso8WalkRef2": "mannequins/quad_pet_64/teacup_piggy/iso8/cards/ref2_walk_SE_2x4.png"
     }
   ]
 }

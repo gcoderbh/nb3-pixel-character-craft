@@ -2,26 +2,30 @@
 name: nb3-pixel-character-craft
 description: >-
   Use this skill when creating, restyling, animating, or extracting true-pixel 2D game
-  character sprite sheets (Isometric 8-direction, Top-Down 4-direction, or 2D Side-Scroller
-  MapleStory-style Chibi idle/walk/run/jump cycles and universal everyday NPC actions) with
-  Nano Banana 3 (NB3). V2 bundles 12 studio-grade Style Starter character templates (5 body
-  archetypes: 32x32 Chibi, 48x48 Cozy RPG, 64x64 Studio Iso/RPG, 128x128 Heroic HD, and V2
-  64x64 2D Side-Scroller Chibi) paired with 100% clean-room CC0 2-Bone IK greyscale mannequins,
-  native-pitch lossless virtual-grid extraction, auto-mirroring sprite sheet assembly, and
-  game-engine import parameters.
+  character & non-human creature sprite sheets (Isometric 8-direction, Top-Down 4-direction,
+  2D Side-Scroller MapleStory-style Chibi, AND V3 Non-Human Parametric 8-Direction Quadruped
+  Pets/Companions — cats, dogs, teacup piggies, spirit foxes, custom-morphed animals — plus
+  universal everyday NPC actions) with Nano Banana 3 (NB3). V3 bundles 15 studio-grade Style
+  Starter templates (humanoid + quadruped pets) paired with 100% clean-room CC0 2-Bone IK
+  greyscale mannequins, an Agent-Adaptive Parametric Quadruped CLI compiler, native-pitch
+  lossless virtual-grid extraction, auto-mirroring sprite sheet assembly, and game-engine
+  import parameters.
 ---
 
-# Nano Banana 3 Pixel Character Craft V2 (`nb3-pixel-character-craft`)
+# Nano Banana 3 Pixel Character Craft V3 (`nb3-pixel-character-craft`)
 
-**Pick a Studio Style Starter → Restyle it into your character in Nano Banana 3 → Stamp onto CC0 `iso8` / `topdown4` / `side2` 2-Bone IK Mannequins → Extract & Auto-Assemble a game-ready sprite sheet.**
+**Pick a Studio Style Starter (Human or Quadruped Pet) → Restyle it in Nano Banana 3 → Stamp onto CC0 `iso8` / `topdown4` / `side2` / `quad_iso8` 2-Bone IK Mannequins (with live Agent-Adaptive Anatomy Sliders!) → Extract & Auto-Assemble a game-ready sprite sheet.**
 
-- **What's New in V2 (`v2.0.1`)**:
-  - **🆕 3rd Camera Perspective — `side2` (`side_chibi_64`, MapleStory-Style 2D Side-Scroller Chibi!)**: Decoupled `head_yaw = 24°` (cute 3/4 face showing both glossy eyes) + `body_yaw = 72°` (flat 2D platformer ground, `pitch = 0`), symmetric `1px` UP/DOWN bounce (`180ms/f`), protruding chubby hands on passing frames (`f0/f2`) so long hair & dark clothes never swallow hands, **4 full CC0 cycles (`idle`, `walk`, `run`, `jump`)**, and **ONLY 1 NB3 `1×4` call for complete Left + Right animation!**
-  - **🆕 V2 Native-Pitch Auto-Extractor (`--auto-pitch`)**: Gradient-autocorrelation detects NB3's exact rendered virtual-pixel block size automatically + strict per-slot clamping (prevents wide curly hair neighbor bleed) + enclosed magenta-hole cleanup + outer black/warm outline JPEG despill (`0.00%` leak, `0.00px` X-jitter!).
-  - **V5.3 Rock-Solid Head + `S / N` Symmetry + Single-Shot `2×4` (`iso8` / `topdown4`)**: 50% lower generation cost (`5 calls` for full 8-dir `iso8`, `3 calls` for full 4-dir `topdown4`), true `56–59px` `studio_64` scale parity, symmetric `1px` arm-torso & inner-thigh seams on `S / N` views, balanced `S / N` stride foreshortening, and **`0.00px` horizontal head/eye wobble** (natural vertical `1–2px` bob only) across all 1,152 isometric/top-down frames.
-- **3 camera perspectives**: `iso8` (2:1 Isometric 8-dir) · `topdown4` (3/4 Top-Down 4-dir) · **`side2` (2D Side-Scroller 2-dir R/L)**.
-- **5 iconic body archetypes**: `chibi_32` · `cozy_48` · `studio_64` *(Flagship)* · `heroic_128` · **`side_chibi_64` *(V2 2D Side-Scroller)***.
-- **12 bundled Style Starters** (`4 archetypes × 3 styles`: Japanese Urban, Eastern Xianxia, Western Fantasy) + **2 bonus Xianxia `studio_64` starters** in [STARTER_CATALOG.json](./starters/STARTER_CATALOG.json).
+- **What's New in V3 (`v3.0.0`)**:
+  - **🐾 Non-Human Parametric 8-Direction Quadruped Suite (`quad_iso8` / `quad_pet_64`)**: 100% clean-room CC0 **True 4-Leg 2-Bone IK** gait engine (`RR → RF → LR → LF` 4-beat lateral walk with straight weight-bearing front stance + forward-bent lifting front wrist `>`, smooth digitigrade hind extension, `0.00px` horizontal head/eye wobble, plus playful bounding gallop `run` & wagging-tail `idle`!) — **5 canonical NB3 calls (`S, SE, E, NE, N`) + 3 auto-mirrored (`NW, W, SW`) = 37.5% cost saved!**
+  - **🎛️ Agent-Adaptive Parametric Anatomy Compiler (`tools/build_quad_mannequins.py`)**: Ships **4 bundled species presets** (`cat_chibi`, `dog_shiba`, `teacup_piggy`, `fox_spirit` → 12 new CC0 sheets / 768 frames, `0` clips) **AND** lets the Agent tune 7 live sliders (`--head-scale`, `--body-length`, `--body-chub`, `--leg-length`, `--muzzle-scale`, `--ear-scale`, `--tail-scale`) in 1 second to custom-fit **ANY** 4-legged creature (corgis, lop bunnies, teacup piggies, munchkin cats, spirit deer!) so cats never look like dogs and pet piggies never look like farm pigs!
+  - **🔬 V3 Zero-Jitter Fixed-Slot `200×150` Quadruped Extractor (`--archetype quad_pet_64`)**: Pink-safe chroma keying (zero pixel loss on pastel pink piggies!), enclosed belly-gap hole keying, warm-outline JPEG despill (`0.00%` leak), and exact zero-shift native slot mapping (never tricked by fluffy cheeks or long J-curved tails!).
+  - **⭐ 3 New Clean-Room Quadruped Style Starters**: Golden Shiba Inu (`dog_shiba`), Fluffy Calico Cat (`cat_chibi`), and Chibi Teacup Pet Piggy (`teacup_piggy`) in `starters/quad_pet_64/`.
+- **Included from V2 (`v2.0.1`)**:
+  - `side2` (`side_chibi_64`, MapleStory-style 2D Side-Scroller Chibi: 1 NB3 `1×4` call → complete Left + Right cycle), V2 `--auto-pitch` extractor, and V5.3 `iso8`/`topdown4` rock-solid `0.00px` horizontal head/eye stability + `S / N` symmetric seams.
+- **4 camera / rig modes**: `iso8` (Humanoid 8-dir) · `topdown4` (Humanoid 4-dir) · `side2` (2D Side-Scroller 2-dir R/L) · **`quad_iso8` (V3 Non-Human Quadruped 8-dir)**.
+- **6 iconic body archetypes**: `chibi_32` · `cozy_48` · `studio_64` *(Flagship Human)* · `heroic_128` · `side_chibi_64` *(2D Side-Scroller)* · **`quad_pet_64` *(V3 Parametric Quadruped Pets)***.
+- **15 bundled Style Starters** (`12 humanoid` + **`3 quadruped pets`**) + **2 bonus Xianxia `studio_64` starters** in [STARTER_CATALOG.json](./starters/STARTER_CATALOG.json).
 - **14 universal everyday NPC action skeletons** (`studio_64`, `propScope: none | handheld`) in [ACTIONS_CATALOG.json](./mannequins/actions/ACTIONS_CATALOG.json).
 
 ---
@@ -29,11 +33,12 @@ description: >-
 ## 0. Mandatory Agent Protocol (Read Before Generating Anything!)
 
 1. **Interactive 4-Question Onboarding** — If the user gives a broad request (e.g., *"make a pixel game character"*), NEVER guess blindly or burn image credits immediately. Ask/confirm these 4 choices first:
-   - **Perspective**:
-     - `iso8` (Isometric 8-dir — **5 NB3 calls/cycle** via `2×4`),
-     - `topdown4` (Top-Down 4-dir — **3 NB3 calls/cycle** via `2×4`), OR
-     - **`side2`** (2D Side-Scroller Chibi / MapleStory style — **ONLY 1 NB3 call/cycle** via `1×4`, Left auto-mirrored!)?
-   - **Body Archetype**: `chibi_32` (`32×32`), `cozy_48` (`48×48`), `studio_64` (`64×64`, Flagship Iso/Top-Down), `heroic_128` (`128×128`), or **`side_chibi_64`** (`64×64`, ~1.8-head 2D Side-Scroller)?
+   - **Perspective / Creature Mode**:
+     - `iso8` (Humanoid Isometric 8-dir — **5 NB3 calls/cycle** via `2×4`),
+     - `topdown4` (Humanoid Top-Down 4-dir — **3 NB3 calls/cycle** via `2×4`),
+     - `side2` (Humanoid 2D Side-Scroller Chibi / MapleStory style — **ONLY 1 NB3 call/cycle** via `1×4`, Left auto-mirrored!), OR
+     - **`quad_iso8` (V3 Non-Human 4-Legged Pet / Creature 8-dir — 5 NB3 calls/cycle via `200×150` `2×4`, with Agent-Adaptive Species Sliders!)**?
+   - **Body Archetype / Species**: `chibi_32`, `cozy_48`, `studio_64`, `heroic_128`, `side_chibi_64`, OR **`quad_pet_64`** (`cat_chibi` / `dog_shiba` / `teacup_piggy` / `fox_spirit` / custom Agent-tuned sliders)?
    - **Starting Point**: Restyle one of our bundled **Style Starters** (or a locked `side2` style master!) OR use the user's own character photo / sprite (`ref1`)?
    - **Animation Scope**: Single-direction **Pilot Test** (**2 calls**!), full **Walk** cycle, **Walk + Run + Idle (+ Jump for `side2`)**, or **Universal Everyday NPC Actions** (`studio_64`, 1–2 calls each)?
 2. **Strict Workspace Isolation** — **NEVER write user character files into the installed Skill directory!** Create a clean output folder inside the user's current project workspace (e.g., `./pixel_chars/<char_id>/{raw,strips,out}`) and only **read** `starters/`, `mannequins/`, and `tools/` from `<SKILL_DIR>`.
@@ -56,16 +61,17 @@ Inspect [STARTER_CATALOG.json](./starters/STARTER_CATALOG.json) and [MANNEQUIN_C
 | **`cozy_48`** | `iso8`, `topdown4` | `48×48` | `33–39px` | `~2.2` heads | Stardew Valley, Eastward, Moonlighter | **`4:3 2×4`** (`140×105`, `16.5×`) ⭐ |
 | **`studio_64`** *(Flagship)* | `iso8`, `topdown4` | `64×64` | `54–59px` | `~2.7` heads | Witchbrook, Sea of Stars, Chrono Trigger | **`4:3 2×4`** (`180×135`, `12.8×`) ⭐ |
 | **`heroic_128`** | `iso8`, `topdown4` | `128×128` | `85–91px` | `~3.7` heads | Fire Emblem, Octopath HD, Castlevania | **`16:9 1×4`** `h0+h1` (`256×144`, `10.6×`) ⭐ |
-| **`side_chibi_64`** *(V2 NEW!)* | **`side2`** | `64×64` | `54–58px` | `~1.8` heads | MapleStory, 2D Side-Scroller MMO/Platformer | **`16:9 1×4`** (`192×108`, `13.3×`) ⭐ |
+| **`side_chibi_64`** | `side2` | `64×64` | `54–58px` | `~1.8` heads | MapleStory, 2D Side-Scroller MMO/Platformer | **`16:9 1×4`** (`192×108`, `13.3×`) ⭐ |
+| **`quad_pet_64`** *(V3 NEW!)* | **`quad_iso8`** | `64×64` | `31–44px` | Parametric Species Morph | Cats, Dogs/Shibas, Teacup Piggies, Spirit Foxes, Custom 4-Leg Pets | **`4:3 2×4`** (`200×150`, `11.5×`) ⭐ |
 
 ### Generation Cost / NB3 Call Budget
 
-| Deliverable | Canonical Dirs Generated | Auto-Mirrored Dirs | Total NB3 Calls (V2 ⭐) | Legacy `h0+h1` |
+| Deliverable | Canonical Dirs Generated | Auto-Mirrored Dirs | Total NB3 Calls (V3 ⭐) | Legacy `h0+h1` |
 |---|---|---|---|---|
 | **Full `side2` Walk / Run / Jump / Idle** (L + R × 4 frames) | `R` (1 dir, `1×4` card) | `L ← R` | **1 call** *(+1 `ref1`)* | — |
-| **Pilot Validation** (`ref1` + 1 dir 8-frame `iso8`/`topdown4` walk) | `1` dir (`2×4` card) | — | **2 calls** | 3 calls |
+| **Pilot Validation** (`ref1` + 1 dir 8-frame `iso8`/`topdown4`/`quad_iso8` walk) | `1` dir (`2×4` card) | — | **2 calls** | 3 calls |
 | **Full `topdown4` Walk / Run / Idle** (4 dirs × 8 frames) | `S, E, N` (3 dirs) | `W ← E` | **3 calls** | 6 calls |
-| **Full `iso8` Walk / Run / Idle** (8 dirs × 8 frames) | `S, SE, E, NE, N` (5 dirs) | `NW←NE`, `W←E`, `SW←SE` | **5 calls** | 10 calls |
+| **Full `iso8` or `quad_iso8` Walk / Run / Idle** (8 dirs × 8 frames) | `S, SE, E, NE, N` (5 dirs) | `NW←NE`, `W←E`, `SW←SE` | **5 calls** | 10 calls |
 | **1 Universal Everyday Action** (`studio_64`, 4 frames) | `SE` (2-dir) / `SE, NE` (4-dir) | `SW←SE`, `NW←NE` | **1–2 calls** | 1–2 calls |
 
 ---
@@ -136,6 +142,35 @@ uv run --with pillow --with numpy python3 <SKILL_DIR>/tools/assemble_sheet.py \
 ```
 - **Recommended `side2` walk playback**: **`180ms/frame` (`5.55 FPS`)** in-place or scrolling — check [engine-import-guide.md](./references/engine-import-guide.md) for Godot 4 / Unity / Phaser 3 import settings!
 
+### Path C — V3 Non-Human Parametric Quadrupeds (`quad_iso8` / `quad_pet_64`)
+
+> **MANDATORY V3 AGENT ANATOMY RULE**: NEVER force a round cat onto a dog rig or a teacup pet piggy onto a farm-pig rig! Before generating `ref1`, pick the closest bundled preset (`cat_chibi`, `dog_shiba`, `teacup_piggy`, `fox_spirit`) — OR if the user asks for a distinct breed/species (e.g., short-legged corgi, lop bunny, munchkin cat, baby deer), **compile a custom-morphed CC0 rig into `./pixel_chars/<char>/custom_rig/` FIRST** (takes ~1 second, verifies `clips=0`):
+```bash
+# Optional custom Agent-Adaptive morph (skip if a bundled preset already matches 1:1!)
+uv run --with pillow --with numpy python3 <SKILL_DIR>/tools/build_quad_mannequins.py \
+  --preset dog_shiba --name corgi_custom \
+  --head-scale 1.06 --body-length 1.12 --body-chub 1.10 --leg-length 0.65 --tail-scale 0.55 \
+  --out-dir pixel_chars/<char>/custom_rig
+```
+1. **Create `ref1` (`1:1`, `1K`, Template Q1)**: Pass a Style Master (`starters/studio_64/jp_urban_nb3_card.png` or `starters/quad_pet_64/<species>_nb3_card.png`) as Image 1 and `<rig_dir>/ref1_pose_SE.png` as Image 2. Lock `ref1` with the user.
+2. **Pilot Gate (`SE` & `E` `4:3 2K` `2×4`, Template Q2)**: Pass `Image 1 = ref1` and `Image 2 = <rig_dir>/cards/ref2_<cycle>_<DIR>_2x4.png`. Always include the **Greyscale Pose-Coding Ignore** rule (`Image 2's dark-slate far legs & mid-grey belly belt are ONLY pose coding — keep Image 1's true fur/skin markings & fluffy volume!`) and **Back-View Zero-Eyes** on `NE`/`N`.
+3. **Batch Remaining Canonical Directions (`S, NE, N` — 5 calls total for full 8-dir!)**, then **Extract & Auto-Mirror**:
+```bash
+uv run --with pillow --with numpy python3 <SKILL_DIR>/tools/extract_nb3_strip.py \
+  --input pixel_chars/<char>/raw/<char>_<DIR>_2x4.jpg \
+  --archetype quad_pet_64 \
+  --output pixel_chars/<char>/strips/<char>_<DIR>.png
+
+uv run --with pillow --with numpy python3 <SKILL_DIR>/tools/assemble_sheet.py \
+  --perspective quad_iso8 \
+  --archetype quad_pet_64 \
+  --input-dir pixel_chars/<char>/strips \
+  --prefix <char> \
+  --output pixel_chars/<char>/out/<char>_iso8_walk.png \
+  --emit-meta
+```
+- **Recommended `quad_iso8` walk playback**: **`115ms/frame` (`~8.7 FPS`)** (`0.00%` pink-safe chroma leak, `0` boundary clips, `0.00px` artificial slot jitter!).
+
 ---
 
 ## 4. Universal Everyday NPC Actions (`studio_64` · 14 Templates)
@@ -154,4 +189,4 @@ Use `<SKILL_DIR>/mannequins/actions/cards/ref2_uni_*.png` (4-frame loops, see [A
 cd <SKILL_DIR> && python3 -m http.server 8899
 # Open http://127.0.0.1:8899/viewer/
 ```
-- Regenerate or customize mannequins procedurally via `<SKILL_DIR>/tools/build_mannequin_library.py` (`iso8`/`topdown4`) and `<SKILL_DIR>/tools/build_side2_mannequins.py` (`side2`).
+- Regenerate or customize mannequins procedurally via `<SKILL_DIR>/tools/build_mannequin_library.py` (`iso8`/`topdown4`), `<SKILL_DIR>/tools/build_side2_mannequins.py` (`side2`), and **`<SKILL_DIR>/tools/build_quad_mannequins.py` (`quad_iso8` + live Agent-Adaptive Anatomy Sliders)**.

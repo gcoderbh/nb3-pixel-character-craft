@@ -89,6 +89,54 @@
       "canonicalCount": 1,
       "framesPerCycle": 4,
       "recommendedWalkMs": 180
+    },
+    "quad_iso8": {
+      "label": "四足非人类等距 8 向 (Non-Human Quadruped Isometric 2:1 · V3 Parametric)",
+      "dirs": [
+        {
+          "code": "S",
+          "dirNum": 0,
+          "yaw": 0.0
+        },
+        {
+          "code": "SE",
+          "dirNum": 1,
+          "yaw": 45.0
+        },
+        {
+          "code": "E",
+          "dirNum": 2,
+          "yaw": 90.0
+        },
+        {
+          "code": "NE",
+          "dirNum": 3,
+          "yaw": 135.0
+        },
+        {
+          "code": "N",
+          "dirNum": 4,
+          "yaw": 180.0
+        },
+        {
+          "code": "NW",
+          "dirNum": 5,
+          "yaw": 225.0
+        },
+        {
+          "code": "W",
+          "dirNum": 6,
+          "yaw": 270.0
+        },
+        {
+          "code": "SW",
+          "dirNum": 7,
+          "yaw": 315.0
+        }
+      ],
+      "canonicalCount": 5,
+      "framesPerCycle": 8,
+      "recommendedWalkMs": 115
     }
   },
   "archetypes": {
@@ -189,6 +237,52 @@
         108
       ],
       "nb3Grid2x4": null
+    },
+    "quad_pet_64": {
+      "id": "quad_pet_64",
+      "name": "四足萌宠 / 灵兽（V3 参数化物种）",
+      "enName": "Parametric Quadruped Pet (64×64)",
+      "cell": 64,
+      "footY": 51,
+      "targetH": "31–44px (species-adaptive)",
+      "ratio": "Parametric Species Morph (Agent CLI Tunable!)",
+      "games": "Witchbrook · Stardew Valley · Pokémon · 仙侠灵宠/坐骑",
+      "styleNote": "一套 CC0 真四足 4-Leg 2-Bone IK 引擎 + 4 大内置物种预设（cat_chibi / dog_shiba / teacup_piggy / fox_spirit），支持 Agent 实时调参（头/身长/胖瘦/腿长/吻部/耳/尾）适配任意四足生物",
+      "nb3Grid": null,
+      "nb3Grid2x4": [
+        200,
+        150
+      ],
+      "speciesPresets": {
+        "cat_chibi": {
+          "name": "圆润长尾萌猫",
+          "enName": "Round Fluffy Cat (cat_chibi)",
+          "examples": "三花猫 · 灰白小猫 · 橘猫 · 黑猫 · 小熊猫",
+          "styleNote": "零犬吻部圆滚麻薯脸、宽距三角猫耳、软糯胖肚短萌猫爪、4 段优雅 J 形上翘长猫尾",
+          "dir": "mannequins/quad_pet_64/cat_chibi/iso8"
+        },
+        "dog_shiba": {
+          "name": "柴犬 / 萌犬",
+          "enName": "Cozy Dog / Shiba (dog_shiba)",
+          "examples": "柴犬 · 柯基 · 萨摩耶 · 小狼狗 · 哈士奇",
+          "styleNote": "立体可爱犬吻部、直立尖耳、修长稳健犬腿与清晰前腕折步、上翘蓬松卷尾",
+          "dir": "mannequins/quad_pet_64/dog_shiba/iso8"
+        },
+        "teacup_piggy": {
+          "name": "茶杯宠物小香猪",
+          "enName": "Chibi Teacup Pet Piggy (teacup_piggy)",
+          "examples": "茶杯小香猪 · 萌系小胖猪 · 短腿小仓鼠/豚鼠",
+          "styleNote": "圆滚大头 + 紧凑圆土豆胖肚 + 超短 5px 萌蹄 + 扁圆小猪鼻 + 前垂萌耳 + 卷曲弹簧小猪尾",
+          "dir": "mannequins/quad_pet_64/teacup_piggy/iso8"
+        },
+        "fox_spirit": {
+          "name": "修长灵狐 / 小鹿",
+          "enName": "Agile Spirit Fox / Deer (fox_spirit)",
+          "examples": "仙侠灵狐 · 九尾狐 · 小白鹿 · 森林狐 · 灵狼",
+          "styleNote": "秀气尖吻、高挑大狐耳、纤细修长灵动四足、超长蓬松曳地大狐尾",
+          "dir": "mannequins/quad_pet_64/fox_spirit/iso8"
+        }
+      }
     }
   }
 }
