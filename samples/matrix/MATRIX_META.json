@@ -5,7 +5,7 @@
       "name": "1. 日系都市风",
       "enName": "Japanese Urban Indie",
       "sub": "东京少女 · 针织开衫 + 酒红围巾",
-      "games": "Eastward · Persona 像素",
+      "games": "小镇故事 · 都市 RPG",
       "ref1": "samples/styles/ref1_jp_urban.png"
     },
     {
@@ -13,7 +13,7 @@
       "name": "2. 中华武侠风",
       "enName": "Chinese Wuxia Martial",
       "sub": "江湖剑客 · 墨青交领 + 玉佩",
-      "games": "青云仙镇 · Witchbrook 国风",
+      "games": "青云仙镇 · 国风生活模拟",
       "ref1": "samples/styles/ref1_cn_wuxia.png"
     },
     {
@@ -21,7 +21,7 @@
       "name": "3. 西方奇幻风",
       "enName": "Western Fantasy JRPG",
       "sub": "圣骑游侠 · 银金肩甲 + 披风",
-      "games": "Sea of Stars · 复古战棋",
+      "games": "新复古 JRPG · 复古战棋",
       "ref1": "samples/styles/ref1_west_fantasy.png"
     }
   ],

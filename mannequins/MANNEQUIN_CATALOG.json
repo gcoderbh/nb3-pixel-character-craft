@@ -73,7 +73,7 @@
       "canonicalCount": 3
     },
     "side2": {
-      "label": "2D 横版卷轴 2 向 (Side-Scroller Chibi · MapleStory Style)",
+      "label": "2D 横版卷轴 2 向 (Side-Scroller Chibi)",
       "dirs": [
         {
           "code": "R",
@@ -148,7 +148,7 @@
       "footY": 27,
       "targetH": "22–24px",
       "ratio": "~1.8 头身",
-      "games": "Pokémon GBA/DS · 塞尔达缩小帽 · 经典 16-bit 萌系 JRPG",
+      "games": "掌机收集养成 · 小勇者冒险 · 经典 16-bit 萌系 JRPG",
       "styleNote": "超大圆头占身高近一半，短萌四肢，极致辨识度，预留帽子/兽耳顶空，适合轻量萌系/宠物/种田游戏",
       "nb3Grid": [
         96,
@@ -167,7 +167,7 @@
       "footY": 40,
       "targetH": "33–35px",
       "ratio": "~2.2 头身",
-      "games": "Stardew Valley 星露谷 · Eastward 东方 · Moonlighter",
+      "games": "农场生活 · 小镇故事 · 开店冒险",
       "styleNote": "可爱圆润大头与服饰可读性的黄金平衡，比 64px 更敦实软萌，最具生活烟火感",
       "nb3Grid": [
         128,
@@ -186,7 +186,7 @@
       "footY": 58,
       "targetH": "56–59px",
       "ratio": "~2.7 头身",
-      "games": "Witchbrook · Sea of Stars 星之海 · Chrono Trigger",
+      "games": "等距生活模拟 · 新复古 JRPG · 时空冒险 RPG",
       "styleNote": "56–59px 顶配精致标杆比例：与 59px 造型母版 1:1 零缩水对齐，柔色闭合描边、宝石高光大眼、层叠衣袍/披风/发簪/赛博机能装备细节全拉满，全能首选",
       "nb3Grid": [
         160,
@@ -215,13 +215,13 @@
     },
     "side_chibi_64": {
       "id": "side_chibi_64",
-      "name": "2D 横版萌系大头（冒险岛风格）",
+      "name": "2D 横版萌系大头",
       "enName": "Side-Scroller Chibi (64×64)",
       "cell": 64,
       "footY": 58,
       "targetH": "54–58px",
       "ratio": "~1.8 头身",
-      "games": "MapleStory 冒险岛 · 2D 横版萌系 MMO / 平台冒险",
+      "games": "2D 横版萌系 MMO · 平台冒险",
       "styleNote": "头身解耦（头 24° 微正脸显双眼 + 身体 72° 纯 2D 横版平地），对称 1px 轻弹步态（180ms/帧），大圆手外露防遮挡；仅需 1 次 NB3 1×4 调用即可自动镜像左右双向",
       "perspectives": [
         "side2"
@@ -246,7 +246,7 @@
       "footY": 51,
       "targetH": "31–44px (species-adaptive)",
       "ratio": "Parametric Species Morph (Agent CLI Tunable!)",
-      "games": "Witchbrook · Stardew Valley · Pokémon · 仙侠灵宠/坐骑",
+      "games": "等距生活模拟 · 农场小镇 · 收集养成 · 仙侠灵宠/坐骑",
       "styleNote": "一套 CC0 真四足 4-Leg 2-Bone IK 引擎 + 4 大内置物种预设（cat_chibi / dog_shiba / teacup_piggy / fox_spirit），支持 Agent 实时调参（头/身长/胖瘦/腿长/吻部/耳/尾）适配任意四足生物",
       "nb3Grid": null,
       "nb3Grid2x4": [

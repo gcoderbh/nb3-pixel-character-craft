@@ -26,6 +26,8 @@ Every sprite sheet assembled by `tools/assemble_sheet.py` uses **strict uniform 
 | **`side2` 2D Side-Scroller Run / Dash** | `4` | **`8–9 FPS`** (`115–125ms/frame`) | Yes |
 | **`side2` 2D Side-Scroller Idle / Jump** | `4` | **`4–6 FPS`** (Jump: loop `No`) | Idle: Yes / Jump: No |
 
+> These are the values for a loop **in place**. How fast the figure moves over the map, how it breathes, sits and rests between two movements: [living-motion-guide.md](./living-motion-guide.md) (V3.1).
+
 ### Row Index Order (Matches `.meta.json`)
 - **`topdown4`** (`4 rows × 8 cols`): Row `0 = S (Down)`, `1 = E (Right)`, `2 = N (Up)`, `3 = W (Left)`
 - **`iso8`** (`8 rows × 8 cols`): Row `0 = S`, `1 = SE`, `2 = E`, `3 = NE`, `4 = N`, `5 = NW`, `6 = W`, `7 = SW`

@@ -60,7 +60,7 @@
       "nb3Card": "starters/cozy_48/jp_urban_nb3_card.png",
       "iso8WalkRef2H0": "mannequins/cozy_48/iso8/cards/ref2_walk_SE_h0.png",
       "topdown4WalkRef2H0": "mannequins/cozy_48/topdown4/cards/ref2_walk_S_h0.png",
-      "restylePrompt": "Keep the EXACT 48x48 Stardew/Eastward ~2.2-head cozy RPG pixel craft, warm dark outline, 3-tone flat shading, and clean 1x2 vertical eyes (NO cartoon mouth) from Image 1. Redesign into: <YOUR CHARACTER>. Solid #FF00FF magenta background, zero shadow."
+      "restylePrompt": "Keep the EXACT 48x48 ~2.2-head cozy RPG pixel craft, warm dark outline, 3-tone flat shading, and clean 1x2 vertical eyes (NO cartoon mouth) from Image 1. Redesign into: <YOUR CHARACTER>. Solid #FF00FF magenta background, zero shadow."
     },
     {
       "id": "cozy_48_cn_xianxia",
@@ -150,7 +150,7 @@
       "nb3Card": "starters/heroic_128/jp_urban_nb3_card.png",
       "iso8WalkRef2H0": "mannequins/heroic_128/iso8/cards/ref2_walk_SE_h0.png",
       "topdown4WalkRef2H0": "mannequins/heroic_128/topdown4/cards/ref2_walk_S_h0.png",
-      "restylePrompt": "Keep the EXACT 128x128 (~3.7-head, ~86px tall) Fire Emblem / Octopath HD pixel craftsmanship, crisp anime eyes, smooth cloth folds, and clean 1px outline from Image 1. Redesign the character into: <YOUR CHARACTER>. Solid #FF00FF magenta background, zero shadow."
+      "restylePrompt": "Keep the EXACT 128x128 (~3.7-head, ~86px tall) HD pixel craftsmanship, crisp anime eyes, smooth cloth folds, and clean 1px outline from Image 1. Redesign the character into: <YOUR CHARACTER>. Solid #FF00FF magenta background, zero shadow."
     },
     {
       "id": "heroic_128_cn_xianxia",
@@ -165,7 +165,7 @@
       "nb3Card": "starters/heroic_128/cn_xianxia_nb3_card.png",
       "iso8WalkRef2H0": "mannequins/heroic_128/iso8/cards/ref2_walk_SE_h0.png",
       "topdown4WalkRef2H0": "mannequins/heroic_128/topdown4/cards/ref2_walk_S_h0.png",
-      "restylePrompt": "Keep the EXACT 128x128 (~3.7-head, ~88px tall) Octopath / Fire Emblem HD Eastern Xianxia pixel craftsmanship, ornate flowing robes, crisp emerald anime eyes, jade hairpin, and sword scabbard fidelity from Image 1. Redesign the character into: <YOUR CHARACTER>. Solid #FF00FF magenta background, zero shadow."
+      "restylePrompt": "Keep the EXACT 128x128 (~3.7-head, ~88px tall) HD Eastern Xianxia pixel craftsmanship, ornate flowing robes, crisp emerald anime eyes, jade hairpin, and sword scabbard fidelity from Image 1. Redesign the character into: <YOUR CHARACTER>. Solid #FF00FF magenta background, zero shadow."
     },
     {
       "id": "heroic_128_west_fantasy",
@@ -180,7 +180,7 @@
       "nb3Card": "starters/heroic_128/west_fantasy_nb3_card.png",
       "iso8WalkRef2H0": "mannequins/heroic_128/iso8/cards/ref2_walk_SE_h0.png",
       "topdown4WalkRef2H0": "mannequins/heroic_128/topdown4/cards/ref2_walk_S_h0.png",
-      "restylePrompt": "Keep the EXACT 128x128 (~3.7-head, ~88px tall) Fire Emblem / Octopath HD tactical fantasy pixel craftsmanship, metallic pauldrons, flowing cape, and anime facial clarity from Image 1. Redesign the character into: <YOUR CHARACTER>. Solid #FF00FF magenta background, zero shadow."
+      "restylePrompt": "Keep the EXACT 128x128 (~3.7-head, ~88px tall) HD tactical fantasy pixel craftsmanship, metallic pauldrons, flowing cape, and anime facial clarity from Image 1. Redesign the character into: <YOUR CHARACTER>. Solid #FF00FF magenta background, zero shadow."
     }
   ],
   "bonusStarters": [

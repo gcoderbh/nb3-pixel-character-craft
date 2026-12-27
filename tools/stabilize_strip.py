@@ -5,7 +5,7 @@ Eliminates AI sprite-sheet "pixel boiling" (1px hat-tip jitter, hat/head width
 breathing, and torso horizontal drift) while preserving 100% of the NB3 pixel
 artwork, natural vertical walk bob, and full limb/hem animation!
 
-How real pixel-art games (Stardew Valley, Witchbrook, Sea of Stars) animate walks:
+How finished pixel-art games animate walks:
   - Legs, arms, and lower clothing animate frame-by-frame.
   - The head, face, hair, and hat remain RIGID and only translate vertically with
     the walk bob (Contact / Down / Passing / Up) — zero pixel-boiling!

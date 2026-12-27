@@ -167,7 +167,7 @@ STRICT RULES:
 
 ---
 
-## 6. Template S1 & S2 (V2 NEW!) — 2D Side-Scroller Chibi (`side_chibi_64` / `side2` · MapleStory Style)
+## 6. Template S1 & S2 (V2 NEW!) — 2D Side-Scroller Chibi (`side_chibi_64` / `side2`)
 
 **Only 2 NB3 calls total for a complete playable Left + Right 2D side-scroller walk!**
 - **Step 1 (`ref1` · `1:1`, `1K`)**: Pass `Image 1 = <SKILL_DIR>/mannequins/side_chibi_64/side2/cards/ref_pose_idle_R.png` (plus an optional style master or character photo) to establish the exact ~1.8-head proportions, bright porcelain shading, glossy eyes, tiny neutral closed dot mouth, and **1px pure black (`#000000`) outer pixel outline all around hair & body**.

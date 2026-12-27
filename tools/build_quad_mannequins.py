@@ -771,7 +771,7 @@ def update_catalog():
         "footY": 51,
         "targetH": "31–44px (species-adaptive)",
         "ratio": "Parametric Species Morph (Agent CLI Tunable!)",
-        "games": "Witchbrook · Stardew Valley · Pokémon · 仙侠灵宠/坐骑",
+        "games": "等距生活模拟 · 农场小镇 · 收集养成 · 仙侠灵宠/坐骑",
         "styleNote": "一套 CC0 真四足 4-Leg 2-Bone IK 引擎 + 4 大内置物种预设（cat_chibi / dog_shiba / teacup_piggy / fox_spirit），支持 Agent 实时调参（头/身长/胖瘦/腿长/吻部/耳/尾）适配任意四足生物",
         "nb3Grid": None,
         "nb3Grid2x4": list(NB3_GRID_2X4),

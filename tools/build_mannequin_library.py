@@ -4,10 +4,10 @@
 Generates 4 iconic game body archetypes x 2 camera perspectives x 3 locomotion cycles (24 sheets total):
 
 Body Archetypes (tailored anatomically per resolution — NEVER blindly scaled!):
-  1. chibi_32   : 32x32 cell (~25px tall, ~1.8 heads) — Ultra-cute Chibi (Pokémon GBA/DS, Minish Cap, 16-bit JRPG)
-  2. cozy_48    : 48x48 cell (~35px tall, ~2.2 heads) — Cozy Indie RPG (Stardew Valley, Eastward, Moonlighter)
-  3. studio_64  : 64x64 cell (~43-48px tall, ~2.7 heads) — Refined Studio Iso/RPG (Witchbrook, Sea of Stars, Chrono Trigger)
-  4. heroic_128 : 128x128 cell (~84-88px tall, ~3.7 heads) — Tall Heroic HD Pixel (Fire Emblem / Octopath / Castlevania-scale)
+  1. chibi_32   : 32x32 cell (~25px tall, ~1.8 heads) — Ultra-cute Chibi (handheld creature-collecting, small-hero adventures, 16-bit JRPG)
+  2. cozy_48    : 48x48 cell (~35px tall, ~2.2 heads) — Cozy Indie RPG (Farm life, small-town stories, shop-keeping adventures)
+  3. studio_64  : 64x64 cell (~43-48px tall, ~2.7 heads) — Refined Studio Iso/RPG (Isometric life sims, modern retro JRPGs)
+  4. heroic_128 : 128x128 cell (~84-88px tall, ~3.7 heads) — Tall Heroic HD Pixel (tactics RPG / HD-2D adventure / gothic action scale)
 
 Camera Perspectives:
   - iso8      : 2:1 Isometric 8-direction (S, SE, E, NE, N, NW, W, SW) x 8 frames
@@ -62,7 +62,7 @@ PERSPECTIVES = {
     },
     "topdown4": {
         "label": "俯视 4 向 (Top-Down RPG)",
-        "pitch_sin": 0.50,    # classic 3/4 oblique top-down (Stardew / Zelda / Eastward)
+        "pitch_sin": 0.50,    # classic 3/4 oblique top-down (farm, town and adventure RPGs)
         "dirs": [
             (0, "S", 0.0),    # Down
             (2, "E", 90.0),   # Right
@@ -82,7 +82,7 @@ ARCHETYPES = {
         "foot_y": 27.0,
         "target_h": "22–24px",
         "ratio": "~1.8 头身",
-        "games": "Pokémon GBA/DS · 塞尔达缩小帽 · 经典 16-bit 萌系 JRPG",
+        "games": "掌机收集养成 · 小勇者冒险 · 经典 16-bit 萌系 JRPG",
         "style_note": "超大圆头占身高近一半，短萌四肢，极致辨识度，预留帽子/兽耳顶空，适合轻量萌系/宠物/种田游戏",
         "nb3_grid": (96, 54),     # 2560/96 = 26.7 real px per virtual px!
         "nb3_centers": [13, 36, 59, 82],
@@ -113,7 +113,7 @@ ARCHETYPES = {
         "foot_y": 40.5,
         "target_h": "33–35px",
         "ratio": "~2.2 头身",
-        "games": "Stardew Valley 星露谷 · Eastward 东方 · Moonlighter",
+        "games": "农场生活 · 小镇故事 · 开店冒险",
         "style_note": "可爱圆润大头与服饰可读性的黄金平衡，比 64px 更敦实软萌，最具生活烟火感",
         "nb3_grid": (128, 72),    # 20x real px per virtual px!
         "nb3_centers": [17, 48, 79, 110],
@@ -121,7 +121,7 @@ ARCHETYPES = {
         "nb3_grid_2x4": (140, 105),  # 4:3 single-shot 8-frame (2304/140 = 16.5x at 2K!)
         "nb3_centers_2x4": [18, 53, 88, 123],
         "nb3_row_base_y_2x4": [48, 100],
-        # Chunkier Stardew/Eastward ~2.2-head anatomy (distinct from sleeker studio_64!)
+        # Chunkier ~2.2-head anatomy (distinct from sleeker studio_64!)
         "head_rx": 6.8, "head_ry": 6.4, "head_rz": 6.3,
         "head_y": 27.6, "neck_r": 0.0,
         "chest_rx": 5.0, "chest_ry": 3.9, "chest_rz": 4.1, "chest_y": 17.8,
@@ -144,7 +144,7 @@ ARCHETYPES = {
         "foot_y": 57.9,
         "target_h": "56–59px",
         "ratio": "~2.7 头身",
-        "games": "Witchbrook · Sea of Stars 星之海 · Chrono Trigger",
+        "games": "等距生活模拟 · 新复古 JRPG · 时空冒险 RPG",
         "style_note": "56–59px 顶配精致标杆比例：与 59px 造型母版 1:1 零缩水对齐，柔色闭合描边、宝石高光大眼、层叠衣袍/披风/发簪/赛博机能装备细节全拉满，全能首选",
         "nb3_grid": (160, 90),    # 2720/160 = 17.0x real px per virtual px (1:1 zero-shrink match for 56-59px starters!)
         "nb3_centers": [20, 60, 100, 140],
