@@ -27,6 +27,7 @@ This file is the **character skill**. The same folder holds three sister skills.
 | a person, a four-legged pet, a walk / run / idle / action sheet · 角色、宠物、走路动作 | **this file** |
 | a **whole place**: room, street, harbour, map, greybox → pixels, morning / sunset / night, moving water, ground to walk on · 场景、地图、灯光、动起来 | [`skills/nb3-pixel-scene-craft/SKILL.md`](./skills/nb3-pixel-scene-craft/SKILL.md) |
 | **one thing**: prop, furniture, food, plant, bird, fish, crab, a painted sheet cut into sprites, a sprite that is blurred or has pink rims · 道具、家具、植物、小动物、抠图 | [`skills/nb3-pixel-prop-craft/SKILL.md`](./skills/nb3-pixel-prop-craft/SKILL.md) |
+| **people and furniture together**: seat height, sitting down, two on a sofa, what is drawn in front, doors, counters · 人和家具怎么配合 | [`figures-and-objects.md`](./skills/nb3-pixel-paperdoll-craft/references/figures-and-objects.md) |
 | **clothes to change**: one body for a whole cast, outfits, hair and hats as layers · 纸娃娃、换装、衣服图层 | [`skills/nb3-pixel-paperdoll-craft/SKILL.md`](./skills/nb3-pixel-paperdoll-craft/SKILL.md) |
 
 Every sister folder is complete by itself and may be copied alone. Inside a sister skill all paths start in that skill's own folder.
@@ -62,7 +63,7 @@ Every sister folder is complete by itself and may be copied alone. Inside a sist
    - **Starting Point**: Restyle one of our bundled **Style Starters** (or a locked `side2` style master!) OR use the user's own character photo / sprite (`ref1`)?
    - **Animation Scope**: Single-direction **Pilot Test** (**2 calls**!), full **Walk** cycle, **Walk + Run + Idle (+ Jump for `side2`)**, or **Universal Everyday NPC Actions** (`studio_64`, 1–2 calls each)?
 2. **Strict Workspace Isolation** — **NEVER write user character files into the installed Skill directory!** Create a clean output folder inside the user's current project workspace (e.g., `./pixel_chars/<char_id>/{raw,strips,out}`) and only **read** `starters/`, `mannequins/`, and `tools/` from `<SKILL_DIR>`.
-3. **Mandatory Pilot Gate (Anti-Waste Brake)** — Always verify **Step 1 (`ref1` character design)** AND **1 canonical direction (`SE` for `iso8`, `S` for `topdown4`, `R` for `side2`)** with the user BEFORE batch-generating remaining directions or cycles!
+3. **Mandatory Pilot Gate (Anti-Waste Brake)** — **Say how many pictures you want to order and what they cost (about US$0.025 each at 2K), and wait for a yes.** Always verify **Step 1 (`ref1` character design)** AND **1 canonical direction (`SE` for `iso8`, `S` for `topdown4`, `R` for `side2`)** with the user BEFORE batch-generating remaining directions or cycles!
 4. **Dual-Channel NB3 Execution (Works Everywhere!)**:
    - **Mode A (Automatic — Agent has image generation tool / API)**: Agent invokes Nano Banana 3 directly (**`4:3`, `2K`** for single-shot `2×4` cards; **`16:9`, `2K`** for `side2` `1×4`, `heroic_128` `h0/h1`, or 4-frame actions; **`1:1`, `1K`** for `ref1`), then runs extraction & assembly automatically.
    - **Mode B (Zero-API Web Relay — Claude Code / Cursor / Gemini / Flow web)**: Agent outputs exact local file paths for **Image 1** and **Image 2** (`mannequins/.../ref2_*.png`) plus the ready-to-copy prompt, tells the user where to save each downloaded image inside `./pixel_chars/<char_id>/raw/`, and once saved runs `extract_nb3_strip.py` + `assemble_sheet.py` automatically!
@@ -199,12 +200,13 @@ Use `<SKILL_DIR>/mannequins/actions/cards/ref2_uni_*.png` (4-frame loops, see [A
 - **`propScope: none`**: **STRICTLY ZERO furniture/chairs/tables/props** so sprites blend seamlessly with your scene's Y-sorted furniture.
 - **`propScope: handheld`**: draw **ONLY the tiny handheld cup/bowl/skewer**; strictly zero tables or stools.
 - Assemble 2-dir (`SE → SE, SW`) or 4-dir (`SE, NE → SE, SW, NE, NW`) with `--perspective action2` or `--perspective action4`.
+- Same size, grid (`160×90`) and feet (row `58`) as the walk; a seated hip lies on row `45`. Another pose: change a few numbers in `<SKILL_DIR>/tools/build_action_mannequins.py` and run it with an output folder of your own.
 
 ---
 
 ## 5. Interactive Local Viewer & Custom Mannequins
 
-- Preview all 12 Style Starters, all CC0 `iso8` / `topdown4` / **`side2`** mannequins, and the playable WASD sandbox:
+- Preview all 12 Style Starters, the CC0 `iso8` / `topdown4` mannequins, the 14 actions and the playable WASD sandbox (`side2` and the pets are not in the viewer: open their sheets in `mannequins/`):
 ```bash
 cd <SKILL_DIR> && python3 -m http.server 8899
 # Open http://127.0.0.1:8899/viewer/

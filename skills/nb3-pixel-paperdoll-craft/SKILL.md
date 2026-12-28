@@ -6,8 +6,9 @@ description: >-
   Use it whenever somebody wants dress-up, a wardrobe, a character creator, a new garment, hair or hat for an existing
   figure, NPCs that share one skeleton, or an everyday action (drink tea, read, type, water plants) for all characters at
   once. Writes the cards and texts for Nano Banana 3 (NB3), cuts the clothes off the painted sheet, checks every row, puts
-  layers together and plays them. Works without any image model too: body and eleven sample layers are made by code.
-  纸娃娃、换装、衣服图层、捏人、衣柜、发型、帽子、NPC 换衣服、坐下、喝茶、看书、人物动作。
+  layers together and plays them. Works without any image model too: body and eight sample layers are made by code.
+  Also how people fit furniture: seat heights, sitting on chairs and sofas, what is drawn in front, a check for floating.
+  纸娃娃、换装、衣服图层、捏人、衣柜、发型、帽子、NPC 换衣服、坐下、喝茶、看书、人物动作、人和家具适配。
   Not for one complete character with its own drawing: use nb3-pixel-character-craft.
 license: MIT for code and text, CC0 1.0 for kit/body and samples (see LICENSE)
 compatibility: Python 3.9+ with Pillow, numpy and scipy. Painted clothes need a ToAPIs key (about US$0.05 a garment).
@@ -18,6 +19,10 @@ compatibility: Python 3.9+ with Pillow, numpy and scipy. Painted clothes need a 
 **A garment is what differs from the blank body.** The body wears turquoise underwear and nothing else. A painter (an image model or you) dresses all 56 cells of its sheet; the tool subtracts the body and keeps the clothes. So one drawing of a sweater works with every pair of trousers, in every walking picture and every pose.
 
 ![sixteen cells of four dressed dolls](samples/dolls.png)
+
+The same method in a real game, with painted clothes (a screenshot to look at: its art is not part of this skill and not free to use):
+
+![a wardrobe in a game: every tap changes one layer](samples/in_a_game.gif)
 
 ## Start here (no key, no cost)
 
@@ -32,7 +37,7 @@ python3 $S/scripts/paper_doll.py act look tea "sit:2.4 sip:1.2 sit:3.2" $W/face_
 Try the cutting as well: `practise` makes a sheet as a painter would send it back, `cut` takes the garment off again.
 
 ```bash
-python3 $S/scripts/paper_doll.py practise look/sheet.png $W/top_tee.png $W/shoes_boots.png
+python3 $S/scripts/paper_doll.py practise look/sheet.png $W/top_tee.png $W/shoes_leather.png
 python3 $S/scripts/paper_doll.py cut look/sheet.png look/top_mine.png --kind top      # -> top_mine.png and top_mine_shoes.png
 ```
 
@@ -46,6 +51,7 @@ python3 $S/scripts/paper_doll.py cut look/sheet.png look/top_mine.png --kind top
 | a simple garment, hair or hat without an image model | a few lines in `kit/figure.py` (see `WARDROBE`), then `python3 kit/figure.py wardrobe OUTDIR` |
 | another skin tone | `python3 kit/figure.py body OUTDIR --skin tan` (fair, tan, brown, dark), then `--body OUTDIR` |
 | another body: other proportions, your own painting | [references/own-body.md](references/own-body.md) |
+| people on chairs, sofas, beds, at counters and doors: heights, front and back layer, a check | [references/figures-and-objects.md](references/figures-and-objects.md), `scripts/fit.py` |
 | the doll in a place made with `nb3-pixel-scene-craft` | `dress look mia LAYERS --scene my_town/live`: she walks about there and sits down on its benches |
 | the doll in a game of your own | [references/actions.md](references/actions.md), last section |
 
@@ -87,7 +93,8 @@ $D dress look me top_apron.png top_apron_shoes.png my_trousers.png             #
 | `scripts/toapis_nb3.py` | sends a picture and a text to NB3, keeps a list of the costs, stops at `--cap` |
 | `kit/body/body.png`, `body.json` | the body: 8 columns x 7 rows of 64 x 64; its poses, hands and lift |
 | `kit/figure.py` | makes body, sample clothes and things for the hand by code: change a number, run it again |
-| `samples/wardrobe/`, `samples/things/` | face, two hairstyles, sweater, tee, trousers, skirt, raincoat, shoes, boots, hat; cup, book, can, box |
-| `tests/test_paper_doll.py` | `python3 -m unittest discover -s $S/tests` |
+| `samples/wardrobe/`, `samples/things/` | ten small examples: face, two hairstyles, sweater, tee, trousers, skirt, shoes; cup, book |
+| `scripts/fit.py`, `kit/furniture.py` | people and furniture: sizes, demo, own, check, draw, hands; seven pieces of furniture by code |
+| `tests/` | `python3 -m unittest discover -s $S/tests` |
 
 The walk is that of the `studio_64` mannequin of `nb3-pixel-character-craft`: figures of both skills have the same height, the same feet (row 58) and the same rhythm, and can live in one game.

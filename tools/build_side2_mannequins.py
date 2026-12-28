@@ -40,6 +40,7 @@ CFG = {
     "arm_ra": 1.75, "arm_rb": 1.65, "hand_r": 3.0,
     "leg_ra": 2.35, "leg_rb": 2.05, "ankle_r": 1.9,
     "foot_r": 2.0, "toe_len": 3.8, "ankle_y0": 1.85,
+    "arm_seam": False,      # this body is drawn at 72 degrees and reads well without the extra line
     "crease_dz": 2.4,
     "eye_w": 3, "eye_h": 4,
 }

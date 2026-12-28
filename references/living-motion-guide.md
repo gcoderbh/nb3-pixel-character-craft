@@ -51,14 +51,11 @@ Give every NPC a start time of its own. A room full of people who breathe and bl
 
 1. **Anchor = the seat row, not the feet.** The seat row is the lowest row of the bottom, behind the knees. Lay it on the cushion:
 
-   | Sheet | Seat row in the `64×64` cell |
-   |---|---|
-   | bundled `uni_toast_tea`, `uni_eat_bowl`, `uni_nap_desk` | `41` (`SE / SW`), `43` (`NE / NW`) |
-   | the body of [`nb3-pixel-paperdoll-craft`](../skills/nb3-pixel-paperdoll-craft/SKILL.md) | `45` |
+   **Row `45` of the `64×64` cell, column `32`**, for the bundled `uni_toast_tea`, `uni_eat_bowl`, `uni_nap_desk` and for the body of [`nb3-pixel-paperdoll-craft`](../skills/nb3-pixel-paperdoll-craft/SKILL.md), in all directions (mirrored: column `31`). The seat has to be `13px` above the floor. Somebody who lies (`uni_sleep_bed`): column `43`, row `57` on the mattress.
 
-   With `foot_y = 58` a seated figure hangs in the air: its feet end on row `52`.
+   *Made a seated sheet before this version? Its cards were smaller: the seat row is `44` there, and the figure `54px` tall.*
 2. **Seen from behind** (`NE / N / NW`), draw the back of the chair **after** the person. Split such a chair into two layers.
-3. **Sit down from a free point in front of the chair**, and get up to exactly the same point. Walk there first, then change to the seated picture. Nobody slides into furniture.
+3. **Sit down from a free point in front of the chair**, and get up to exactly the same point. Walk there first, then change to the seated picture. Nobody slides into furniture. All about chairs, sofas, tables, counters and doors, with a tool that checks it: [figures-and-objects.md](../skills/nb3-pixel-paperdoll-craft/references/figures-and-objects.md).
 4. **Never mix seat-anchored and foot-anchored frames in one loop.** Sitting down and getting up is a change of state in the engine, not a frame.
 
 ---

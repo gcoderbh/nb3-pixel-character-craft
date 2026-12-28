@@ -14,7 +14,7 @@ $D act look hello  "stand:1 wave:.5 stand:.3 wave:.5 stand:1.1"  LAYERS... --lef
 - **Mostly still, now and then something happens.** In seven seconds of tea there is one sip of 1.2 seconds. Rhythm matters more than the number of pictures.
 - The thing in the hand is a small picture of its own, about 10 pixels wide. `--grip x y` names its pixel that lies in the hand. Seen from the back it is drawn behind the body.
 - Poses on a seat and poses on the feet do not mix in one action: they have different anchors. The game moves the figure to the seat in between.
-- Recipes: reading `read:6.8` with a book; typing `type_back:3.4`; watering `reach:2.2 stand:1.2` with a can; repairing `crouch:4`; serving `carry_back:3`; thinking `think_back:3 work_back:1`; a nap `nap:10`.
+- Recipes: reading `read:6.8` with a book; typing `type_back:3.4`; watering `reach:2.2 stand:1.2` with a can you draw; repairing `crouch:4`; serving `carry_back:3`; thinking `think_back:3 work_back:1`; a nap `nap:10`.
 - For a piece of furniture write down first what a person does with it. Then choose pose, direction, the point where the person stands or sits, and the thing in the hand. Alike pieces share one action.
 
 A really new pose costs one new cell of the body and one of every garment. For a single NPC draw a complete figure with `nb3-pixel-character-craft` instead.
@@ -47,5 +47,5 @@ function person(g, sheet, dir, step, x, y) {                    // (x, y) = the 
 
 - Sort figures by the point where they stand. Whole pixels only, never scale.
 - Sitting down: walk to the free spot before the seat, then show the pose with the hip (`anchor` in the JSON, row 45) on the seat. Get up to the same spot.
-- A chair seen from behind: the figure in `sit_back`, and the backrest drawn over it.
+- A chair seen from behind: the figure in `sit_back`, and the backrest drawn over it. All of this for every kind of furniture: [figures-and-objects.md](figures-and-objects.md).
 - Mirroring: `--left` in `act`, or `scale(-1, 1)` as above.

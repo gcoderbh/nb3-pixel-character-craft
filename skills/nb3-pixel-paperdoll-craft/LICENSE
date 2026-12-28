@@ -8,6 +8,10 @@ drawing method come from the studio_64 mannequin of nb3-pixel-character-craft.
 PART 1: ART (kit/body/, samples/) - CC0 1.0 Universal
 ------------------------------------------------------------------------
 
+Exception: samples/in_a_game.gif is a screenshot of a game. Its pictures are
+NOT CC0 and not free to use: all rights reserved by the author of the game.
+It may be shown together with this repository.
+
 The person who associated a work with this deed has dedicated the work to
 the public domain by waiving all of his or her rights to the work worldwide
 under copyright law, including all related and neighboring rights, to the

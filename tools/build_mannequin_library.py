@@ -25,8 +25,6 @@ from PIL import Image, ImageDraw, ImageFont
 OUT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MAN_ROOT = os.path.join(OUT_ROOT, "mannequins")
 QC_DIR = os.path.join(OUT_ROOT, "scratch_qc")
-os.makedirs(MAN_ROOT, exist_ok=True)
-os.makedirs(QC_DIR, exist_ok=True)
 
 # Unified 4-tone neutral greyscale limb-coding palette
 COL_OUTLINE = (18, 18, 22, 255)      # #121216 Pitch Charcoal (1px closed outline + creases + eyes)
@@ -177,7 +175,7 @@ ARCHETYPES = {
         "foot_y": 110.0,
         "target_h": "84–88px",
         "ratio": "~3.7 头身",
-        "games": "高清战棋/火纹 · 八方旅人高精立绘 · 恶魔城/渎神动作像素",
+        "games": "高清战棋 · 高精立绘冒险 · 哥特动作像素",
         "style_note": "经典高清战棋/动作像素 3.7 头身黄金比例：自然落肩、收腰分臂、修长收踝双腿与稳健步态，适合精细铠甲、披风与武器剪影",
         "nb3_grid": (256, 144),   # 2720/256 = 10.6 real px per virtual px (still 2x above 5.25x iron law!)
         "nb3_centers": [33, 96, 160, 223],
@@ -360,6 +358,21 @@ class PixelZCanvas:
                 leg_seams |= (self.pbuf == PID_L_LEG) & nb_r & (~crease) & (~nb_cr)
             crease |= leg_seams
 
+        # The bright RIGHT arm over the bright chest (and leg) lies too near for the depth rule: without this line
+        # the near arm melts into the body in SE / E / NE, the very directions that are generated and mirrored.
+        if dir_code_num not in (0, 4) and cfg.get("arm_seam", True):
+            arm = self.pbuf == PID_R_ARM
+            chest_ys = np.where(self.pbuf == PID_CHEST)[0]
+            if arm.any() and len(chest_ys):
+                cut = int(chest_ys.min()) + max(1, int(round(4.0 * cfg["cell"] / 64.0)))
+                under = np.isin(self.pbuf, (PID_CHEST, PID_WAIST, PID_R_LEG)) & (np.arange(self.h)[:, None] >= cut)
+                seam = np.zeros((self.h, self.w), dtype=bool)
+                for dy_a, dx_a in ((0, 1), (0, -1), (1, 0), (-1, 0)):
+                    nb_arm = np.roll(np.roll(arm, dy_a, axis=0), dx_a, axis=1)
+                    nb_cr = np.roll(np.roll(crease, dy_a, axis=0), dx_a, axis=1)
+                    seam |= under & nb_arm & ~crease & ~nb_cr
+                crease |= seam
+
         # Remove isolated 1px orphan crease specks
         dark_union = outer_ring | crease
         c_nb = np.zeros((self.h, self.w), dtype=int)
@@ -466,8 +479,10 @@ def build_frame(cfg, pitch_sin, kind, f_idx, dir_code_num, yaw_deg):
         r_arm_swing = 5.0 - 3.0 * breath
         l_elbow_bend = 16.0 + 4.0 * breath
         r_elbow_bend = 16.0 + 4.0 * breath
-        l_leg_fwd = cfg["idle_stagger"]
-        r_leg_fwd = -cfg["idle_stagger"]
+        # Straight from the side a small step leaves only a dark ball of the far foot: open the step until it reads as a foot
+        stagger = max(cfg["idle_stagger"], 4.3 * cfg["cell"] / 64.0) if dir_code_num in (2, 6) else cfg["idle_stagger"]
+        l_leg_fwd = stagger
+        r_leg_fwd = -stagger
 
     elif kind == "walk":
         use_inline_foot = True
@@ -642,8 +657,9 @@ def export_nb3_cards(sheet, cfg, persp_id, kind, out_card_dir):
                     continue
                 cr = arr[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
                 fh, fw = cr.shape[:2]
-                ty = max(2, min(gh - 2 - fh, int(ys.min()) + dy_shift))
-                tx = max(1, min(gw - 1 - fw, int(round(centers[k] - fw / 2.0))))
+                # The whole cell is laid on the slot, never its bounding box: a swinging arm must not push the body sideways
+                ty = max(1, min(gh - 1 - fh, int(ys.min()) + dy_shift))
+                tx = max(1, min(gw - 1 - fw, int(centers[k] - cell // 2 + int(xs.min()))))
                 canvas.alpha_composite(Image.fromarray(cr, "RGBA"), (tx, ty))
             # Integer/crisp nearest upscale to 16:9 2K (2560x1440)
             up = canvas.convert("RGB").resize((up_w, up_h), Image.NEAREST)
@@ -673,7 +689,20 @@ def export_nb3_cards(sheet, cfg, persp_id, kind, out_card_dir):
             up2.save(f"{out_card_dir}/ref2_{kind}_{dcode}_2x4.png")
 
 
+def qc_font(size):
+    """A font that can write Chinese, wherever this runs; the boards are only for looking, never a reason to stop."""
+    for path in ("/System/Library/Fonts/STHeiti Medium.ttc", "C:/Windows/Fonts/msyh.ttc",
+                 "/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc", "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc"):
+        try:
+            return ImageFont.truetype(path, size)
+        except OSError:
+            pass
+    return ImageFont.load_default(size)
+
+
 def build_all():
+    os.makedirs(MAN_ROOT, exist_ok=True)
+    os.makedirs(QC_DIR, exist_ok=True)
     cat_path = f"{MAN_ROOT}/MANNEQUIN_CATALOG.json"
     if os.path.exists(cat_path):
         with open(cat_path, "r", encoding="utf-8") as f:
@@ -725,8 +754,8 @@ def build_all():
         json.dump(manifest, f, ensure_ascii=False, indent=2)
 
     # Render Master Comparison QC Board 1: All 4 Archetypes Walk (Iso8 SE + TopDown4 S & E) side-by-side!
-    font = ImageFont.truetype("/System/Library/Fonts/STHeiti Medium.ttc", 14)
-    font_s = ImageFont.truetype("/System/Library/Fonts/STHeiti Medium.ttc", 12)
+    font = qc_font(14)
+    font_s = qc_font(12)
     LW = 316
     bd = Image.new("RGBA", (LW + 8 * 116, 42 + 4 * 124), (226, 218, 206, 255))
     dr = ImageDraw.Draw(bd)

@@ -128,7 +128,7 @@ s.draw(ctx, T, 'night', { between: [[w.near, (g) => w.paint(g, 'night')]] });   
 ```
 
 - **Somebody else walks there:** replace the two sheets in `live/`, `figure_walk.png` and `figure_sit.png`. The one who comes with the kit was dressed with the skill `nb3-pixel-paperdoll-craft`: `paper_doll.py dress look mia LAYERS --scene my_town/live` writes both.
-- **Any figure of the character skill `nb3-pixel-character-craft` fits as well** (`studio_64`, 8 directions). Cells of 64 x 64, 8 pictures of a step in a row, rows S SE E NE N NW W SW, foot on row 58, hip of a sitting figure on row 45, middle on column 32. Its seated actions (`uni_…`) sit higher in the cell, on row 41 seen from the front and 43 from behind: move them down first.
+- **Any figure of the character skill `nb3-pixel-character-craft` fits as well** (`studio_64`, 8 directions). Cells of 64 x 64, 8 pictures of a step in a row, rows S SE E NE N NW W SW, foot on row 58, hip of a sitting figure on row 45, middle on column 32. Its seated actions (`uni_…`) have the hip on row 45 too.
 - The figure is 57 px tall, 10.5 pictures of a step a second at 96 px a second. People who stroll look better at .72 of that.
 - Hidden pixels are left out one by one. In a game keep a light outline of the player's own figure, or every second pixel, so that nobody loses himself behind a house.
 - Lamps and fires in `live.py` carry `s` = `(x − y) · .70711` of the lamp. Whoever stands nearer than that is drawn over its glow. Without `s` a lamp shines through people.

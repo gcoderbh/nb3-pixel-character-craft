@@ -44,12 +44,12 @@ class PaperDoll(unittest.TestCase):
         self.assertTrue((read(os.path.join(self.d, 'body.png')) == read(os.path.join(ROOT, 'kit', 'body', 'body.png'))).all())
 
     def test_cut_gives_the_garment_back(self):
-        for kind, names in (('top', ('top_sweater', 'shoes_leather')), ('bottom', ('bottom_trousers',)), ('set', ('set_raincoat',))):
+        for kind, names in (('top', ('top_sweater', 'shoes_leather')), ('bottom', ('bottom_trousers',)), ('set', ('top_sweater', 'bottom_skirt'))):
             s, o = os.path.join(self.d, 's.png'), os.path.join(self.d, kind + '.png')
             self.assertEqual(run('scripts/paper_doll.py', 'practise', s, *layer(*names))[0], 0)
             code, text = run('scripts/paper_doll.py', 'cut', s, o, '--kind', kind)
             self.assertEqual(code, 0, text)
-            a, b = read(o)[..., 3] > 0, read(layer(names[0])[0])[..., 3] > 0
+            a, b = read(o)[..., 3] > 0, np.any([read(q)[..., 3] > 0 for q in layer(*names)[:2 if kind == 'set' else 1]], 0)
             self.assertGreater((a & b).sum() / (a | b).sum(), .86, kind)
         self.assertTrue(os.path.exists(os.path.join(self.d, 'top_shoes.png')))
 
@@ -82,6 +82,17 @@ class PaperDoll(unittest.TestCase):
                 for c in range(n):
                     q = lambda r: s[r * 64:r * 64 + 64, c * 64:c * 64 + 64]
                     self.assertTrue((q(right) == q(left)[:, ::-1]).all(), (right, c))
+
+    def test_nothing_is_cut_off_when_lifted(self):
+        """row 0 stays free in the samples; and a taller piece of somebody else keeps its dark upper edge"""
+        for p in Path(WARDROBE).glob('*.png'):
+            a = read(p)
+            self.assertFalse(a[::64, :, 3].any(), p.name)
+        sys.path.insert(0, os.path.join(ROOT, 'scripts'))
+        import paper_doll as P
+        f = np.zeros((64, 64, 4), 'u1'); f[0, 20:40] = (30, 20, 30, 255); f[1:50, 20:40] = (200, 150, 90, 255); f[1:50, (19, 40)] = (30, 20, 30, 255)
+        up = P.lifted(f, 46)
+        self.assertTrue((up[0, 19:41, 0] == 30).all() and up[0, 19:41, 3].all())
 
     def test_cards_for_the_painter(self):
         for cmd, size in (('design', (2560, 1440)), ('sheet', (2160, 2880))):

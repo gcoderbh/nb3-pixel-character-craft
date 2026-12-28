@@ -242,11 +242,19 @@ def dressed(layers):
     return o
 
 
+def lifted(f, split):
+    """everything above the row split one pixel higher. Hair that already touches the upper edge of the cell keeps its dark line"""
+    o, edge = f.copy(), f[0, :, 3] > 0
+    o[:split] = f[1:split + 1]
+    o[0][edge] = f[0][edge]
+    return o
+
+
 def walking(a, d, c, plan):
     """one walking picture. Head, chest and arms come up one pixel together when a leg passes: a whole pixel for all layers at once, never a new drawing"""
     f, up = cell(a, ROWS.index(d), c).copy(), plan['lift'].get(d) or plan['lift']['all']
     if up[c]:
-        f[:plan['split']] = f[1:plan['split'] + 1].copy()
+        f = lifted(f, plan['split'])
     return f
 
 
@@ -278,7 +286,7 @@ def act(A):
         if b and seat:                                                      # sitting: the head sinks one pixel; standing: head, chest and arms come up one
             top = np.flatnonzero(f[..., 3].any(1))[0]; u = f[top:top + 19].copy(); f[top:top + 19] = 0; k = u[..., 3] > 0; f[top + 1:top + 20][k] = u[k]
         elif b and 'crouch' not in n and 'bend' not in n:
-            f[:split] = f[1:split + 1].copy()
+            f = lifted(f, split)
         o = Image.new('RGBA', (64, 64)); im = Image.fromarray(f)
         if prop and hold:
             g = A.grip or (prop.width // 2, prop.height // 2)

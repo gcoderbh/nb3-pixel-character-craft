@@ -31,7 +31,7 @@ ARCH_GRID = {
     "chibi_32":      {"cell": 32,  "foot_y": 27,  "grid": (96, 54),   "centers": [13, 36, 59, 82],    "base_y": 46},
     "cozy_48":       {"cell": 48,  "foot_y": 40,  "grid": (128, 72),  "centers": [17, 48, 79, 110],   "base_y": 58},
     "studio_64":     {"cell": 64,  "foot_y": 58,  "grid": (160, 90),  "centers": [20, 60, 100, 140],  "base_y": 75},
-    "heroic_128":    {"cell": 128, "foot_y": 110, "grid": (256, 144), "centers": [33, 96, 160, 223],  "base_y": 127},
+    "heroic_128":    {"cell": 128, "foot_y": 110, "grid": (256, 144), "centers": [33, 96, 160, 223],  "base_y": 127, "x_bounds": [0, 65, 128, 192, 256]},
     "side_chibi_64": {"cell": 64,  "foot_y": 59,  "grid": (192, 108), "centers": [24, 72, 120, 168],  "base_y": 92},
     "quad_pet_64":   {"cell": 64,  "foot_y": 51,  "grid": (200, 150), "centers": [25, 75, 125, 175],  "base_y": 62},
 }
@@ -182,24 +182,8 @@ def extract_4_frames(img_path, archetype, ref2_path=None, out_strip_path=None):
     grid_rgb, leak_pct, var_score = sample_virtual_grid(img_path, gw, gh)
     rgba = remove_magenta_and_defringe(grid_rgb)
 
-    # Optional: load matching ref2 card on exact same (gw, gh) grid to align each frame's exact foot_y & center_x!
-    ref_boxes = None
-    if ref2_path and os.path.exists(ref2_path):
-        r_im = Image.open(ref2_path).convert("RGB").resize((gw, gh), Image.NEAREST)
-        r_arr = np.array(r_im)
-        r_fg = ~((r_arr[..., 0] > 200) & (r_arr[..., 1] < 50) & (r_arr[..., 2] > 200))
-        ref_boxes = []
-        bounds = [0] + [(centers[i] + centers[i + 1]) // 2 for i in range(3)] + [gw]
-        for i in range(4):
-            sub = r_fg[:, bounds[i]:bounds[i + 1]]
-            ys, xs = np.where(sub)
-            if len(ys):
-                ref_boxes.append((int(ys.min()), int(ys.max()), int(xs.min()) + bounds[i], int(xs.max()) + bounds[i]))
-            else:
-                ref_boxes.append(None)
-
     # Split into 4 horizontal slots using midpoints between centers
-    bounds = [0] + [(centers[i] + centers[i + 1]) // 2 for i in range(3)] + [gw]
+    bounds = cfg.get("x_bounds") or [0] + [(centers[i] + centers[i + 1]) // 2 for i in range(3)] + [gw]
     strip = Image.new("RGBA", (cell * 4, cell), (0, 0, 0, 0))
     frame_stats = []
 
@@ -252,28 +236,14 @@ def extract_4_frames(img_path, archetype, ref2_path=None, out_strip_path=None):
 
         # Head-core + symmetric bob alignment (ELIMINATES 4px F7 jump-limp and cape/arm sideways wobble!)
         # 1) Vertical Y: align directly to the ref2 mannequin's exact vertical grid offset (dy_shift = foot_y - base_y)
-        #    so the character's head bob & ground plane follow the symmetric mannequin pixel-for-pixel instead of
+        #    so head bob & ground plane follow the symmetric mannequin pixel-for-pixel instead of
         #    jumping upward when a near-side foot lifts on F7!
         dy_shift = foot_y - base_y
         ty = y_min + dy_shift
-        if ref_boxes and ref_boxes[i] is not None:
-            ry0, ry1, rx0, rx1 = ref_boxes[i]
-            # Lock head-top relative to ref2's head-top (preserves symmetric Contact/Down/Passing/Up bob 100%!)
-            # Compute character's extra hair/hat height above mannequin head from median across all 4 frames later,
-            # or use direct grid offset `y_min + dy_shift` (exact since NB3 painted right onto ref2's grid!).
-            pass
 
-        # 2) Horizontal X: compute center of mass of the CORE FACE + UPPER-TORSO BAND (38%..70% from top)
-        #    rather than top 30% — avoids being hijacked by asymmetric oversized hats (e.g. witch hats),
-        #    tall hairpins, swinging capes, or striding feet!
-        core_y0 = max(0, int(round(fh * 0.38)))
-        core_y1 = min(fh, max(core_y0 + 4, int(round(fh * 0.70))))
-        _, core_xs = np.where(crop[core_y0:core_y1, :, 3] > 0)
-        if len(core_xs):
-            head_cx_local = float(np.median(core_xs))
-        else:
-            head_cx_local = fw / 2.0
-        tx = int(round(cell / 2.0 - head_cx_local))
+        # 2) Horizontal X: the exact place in the slot, as in the 2x4 layout. Centring on the visible torso let a
+        #    swinging arm push the whole body 1-4px to the side from frame to frame.
+        tx = (x0 + x_min) - centers[i] + cell // 2
 
         # Clamp safely inside cell so nothing ever clips!
         ty = max(1, min(cell - 1 - fh, ty))
@@ -282,7 +252,7 @@ def extract_4_frames(img_path, archetype, ref2_path=None, out_strip_path=None):
         frame_stats.append({"frame": i + 1, "h": fh, "w": fw, "tx": tx, "ty": ty})
 
     if out_strip_path:
-        os.makedirs(os.path.dirname(out_strip_path), exist_ok=True)
+        os.makedirs(os.path.dirname(os.path.abspath(out_strip_path)), exist_ok=True)
         strip.save(out_strip_path)
 
     return {
@@ -771,7 +741,7 @@ def main():
     ap.add_argument("--archetype", required=True, choices=list(ARCH_GRID.keys()))
     ap.add_argument("--layout", default="auto", choices=["auto", "1x4", "2x4"], help="Card layout (auto detects 4:3 2x4 vs 16:9 1x4)")
     ap.add_argument("--auto-pitch", action="store_true", help="Use V2 native-pitch gradient-autocorrelation extractor (default ON for side_chibi_64)")
-    ap.add_argument("--ref2", default=None, help="Matching ref2 pose card path for sub-pixel alignment")
+    ap.add_argument("--ref2", default=None, help="Not needed any more (kept so that old commands still run): the slots of the card are known")
     ap.add_argument("--output", required=True, help="Output transparent sprite strip PNG (8-frame for 2x4, 4-frame for 1x4)")
     args = ap.parse_args()
 

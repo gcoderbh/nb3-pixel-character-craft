@@ -396,7 +396,7 @@
           <button id="btn-mtx-true">📏 1:1 真实像素比例尺 (全统一 2×)</button>
         </div>
         <div style="font-size:11.5px;color:var(--mint);font-weight:600;">
-          日系都市 · 中华武侠（对标青云仙镇宝石级精致度）· 西方奇幻 × 32 / 48 / 64 / 128px 全部 8 帧同屏同步行走！
+          日系都市 · 中华武侠（宝石级精致度）· 西方奇幻 × 32 / 48 / 64 / 128px 全部 8 帧同屏同步行走！
         </div>
       </div>
 
@@ -550,7 +550,7 @@
         <div class="side-panel" style="width:100%;">
           <h3 id="act-panel-title">动作详情</h3>
           <div class="guide-box" id="act-panel-meta"></div>
-          <h3 style="margin-top:4px;">📐 NB3 20× 直出 ref2 姿卡</h3>
+          <h3 style="margin-top:4px;">📐 NB3 16× 直出 ref2 姿卡</h3>
           <div id="act-ref2-cap" style="font-size:11px;color:var(--muted);"></div>
           <img id="act-ref2-img" class="card-preview" alt="Action ref2 pose card" />
         </div>
@@ -931,7 +931,7 @@
         <div style="margin-top:4px;"><b>道具边界：</b>${act.propScope === 'none' ? '纯人体无道具（严防与场景家具重影）' : '轻量化手持物（茶杯/饭碗/点心）'}</div>
         <div style="margin-top:4px;color:var(--muted);">用法：将下方 ref2 姿卡与任意角色设计参考图 ref1 一起输入 Nano Banana 3，即可零成本批量套用到全镇 NPC！</div>
       `;
-      document.getElementById('act-ref2-cap').textContent = `${cardPath} (4帧 20× 整数放大)`;
+      document.getElementById('act-ref2-cap').textContent = `${cardPath} (4帧 16× 整数放大)`;
       document.getElementById('act-ref2-img').src = `../${cardPath}?${VER}`;
     }
 
@@ -1272,8 +1272,8 @@
       const archMeta = {
         chibi_32:   { title: '① 32×32 超萌 Q 版 (收集养成 / 小勇者冒险)', zoom: 5, featured: false },
         cozy_48:    { title: '② 48×48 暖系生活 RPG (农场 / 小镇)', zoom: 4, featured: false },
-        studio_64:  { title: '③ 64×64 精致标杆档 (主推 · 对标《青云仙镇》顶配工艺)', zoom: 3, featured: true },
-        heroic_128: { title: '④ 128×128 高清战棋/动作 (火纹 / 八方旅人HD)', zoom: 2, featured: false },
+        studio_64:  { title: '③ 64×64 精致标杆档 (主推 · 顶配工艺)', zoom: 3, featured: true },
+        heroic_128: { title: '④ 128×128 高清战棋/动作 (战棋 / 高清冒险)', zoom: 2, featured: false },
       };
       const allStarters = startersCatalog.starters;
       for (const aid of ARCH_ORDER) {

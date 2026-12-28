@@ -1,8 +1,8 @@
 """figure.py - the blank doll and a few clothes, made of round shapes by code. No image model, no 3D program.
 
   python3 figure.py body OUTDIR [--skin fair|tan|brown|dark]      body.png (8 x 7 cells of 64 x 64) and body.json (poses, hands, lift): the body that paper_doll.py dresses
-  python3 figure.py wardrobe OUTDIR                               sample layers that fit it: face, hair, sweater, tee, trousers, skirt, raincoat, shoes, hat
-  python3 figure.py things OUTDIR                                 a cup, a book, a watering can and a box for the hand
+  python3 figure.py wardrobe OUTDIR                               sample layers that fit it: face, hair, sweater, tee, trousers, skirt, shoes
+  python3 figure.py things OUTDIR                                 a cup and a book for the hand
   python3 figure.py seated OUT.png                                the grey mannequin of the character skill, sitting, one row for each of the 8 directions
 
 Proportions, walk and drawing method are those of the studio_64 mannequin of nb3-pixel-character-craft (tools/build_mannequin_library.py, MIT).
@@ -31,8 +31,8 @@ def roll(q, d):
 MAT = {k: [hx(c) for c in v.split()] for k, v in dict(
     skin='#a5624e #d08d6a #f0b991 #ffdcb8 #84463f', teal='#0f5a66 #14808a #22a7a6 #5fd6cb #0b4a58',
     mustard='#8d5b20 #c48a30 #ecbd55 #ffe08e #6b3f1c', cream='#a79285 #d3c3ac #f3e7d0 #fffaf0 #7d6660', brick='#7b2f35 #ab4540 #d5654f #f3967a #5a2230',
-    denim='#27335d #3b4e84 #5876b0 #8aa7d6 #1d2447', plum='#4d2850 #743d6c #a05c8c #cf8fb2 #371b3e', yellow='#a9661c #dc9a26 #ffc93f #ffe88c #7c4517',
-    leather='#4a2a28 #6f4032 #985c3f #c58a5b #351c22', straw='#9a7033 #cda04b #ecca74 #fff0b0 #75512a', auburn='#5a2a2a #84402f #b1613c #d98c55 #40202a', dark='#22222f #34364a #4d5470 #7580a0 #191826',
+    denim='#27335d #3b4e84 #5876b0 #8aa7d6 #1d2447', plum='#4d2850 #743d6c #a05c8c #cf8fb2 #371b3e',
+    leather='#4a2a28 #6f4032 #985c3f #c58a5b #351c22', auburn='#5a2a2a #84402f #b1613c #d98c55 #40202a', dark='#22222f #34364a #4d5470 #7580a0 #191826',
     left='#5e626b #5e626b #5e626b #5e626b #12121a', mid='#9ca0a6 #9ca0a6 #9ca0a6 #9ca0a6 #12121a', right='#d8dce3 #d8dce3 #d8dce3 #d8dce3 #12121a', ink='#2e1824 #2e1824 #2e1824 #2e1824 #2e1824', rose='#ec9a86 #ec9a86 #ec9a86 #ec9a86 #ec9a86').items()}
 SKINS = dict(fair=MAT['skin'], tan=[hx(c) for c in '#8c5238 #b97a4e #dba36f #f4cb98 #6d3a30'.split()], brown=[hx(c) for c in '#5b3027 #804a35 #a86a48 #cf9468 #42211f'.split()], dark=[hx(c) for c in '#3a2023 #573229 #7a4a38 #a16b4e #2a161c'.split()])
 NAMES = list(MAT)
@@ -266,16 +266,6 @@ def skirt(R, J, y, m='plum', length=.92):
         R.cap(h, part_of(h, k, length), 4.6, 5.0, y, WAIST + 100, m, .1)
 
 
-def raincoat(R, J, y):
-    skirt(R, J, y, 'yellow', .80)
-    R.ell(J['chest'], (8.4, 7.5, 7.1), y, WAIST + 100, 'yellow', .16)
-    R.ell(J['waist'], (8.2, 5.6, 7.0), y, WAIST + 100, 'yellow', .18)
-    R.ell(turn((J['neck'][0], J['neck'][1] - .5, J['neck'][2] - 2.6), J['neck'], 0), (6.2, 3.0, 5.0), y, CHEST + 100, 'yellow', .3)       # the hood lies on the back
-    for i, (sh, e, w) in enumerate(J['arm']):
-        R.cap(sh, e, 4.2, 3.7, y, ARM + 100 + i, 'yellow', .34)
-        R.cap(e, part_of(e, w, .8), 3.7, 3.7, y, ARM + 100 + i, 'yellow', .38)
-
-
 def hair_bob(R, J, y, m='auburn'):
     face = lambda a, b, c: ~((c > .30) & (b < .42 - .25 * np.abs(a)) & (np.abs(a) < .86))
     h = J['head']
@@ -287,17 +277,11 @@ def hair_bob(R, J, y, m='auburn'):
 
 def hair_short(R, J, y, m='dark'):
     h = J['head']
-    R.ell((h[0], h[1] + 1.0, h[2] - .8), (10.1, 9.6, 9.6), y, HEAD + 100, m, .6, keep=lambda a, b, c: (b > .30 + .55 * np.maximum(c, 0) - .10 * np.sin(a * 9)) | ((c < -.05) & (b > -.55)))
-    R.ell((h[0] + 2.4, h[1] + 8.4, h[2] + 3.2), (5.4, 2.9, 4.4), y, HEAD + 100, m, .7)
+    R.ell((h[0], h[1] + .7, h[2] - .8), (10.1, 9.6, 9.6), y, HEAD + 100, m, .6, keep=lambda a, b, c: (b > .30 + .55 * np.maximum(c, 0) - .10 * np.sin(a * 9)) | ((c < -.05) & (b > -.55)))
+    R.ell((h[0] + 2.4, h[1] + 6.0, h[2] + 3.2), (5.4, 2.9, 4.4), y, HEAD + 100, m, .7)
 
 
-def hat(R, J, y):
-    h = J['head']
-    R.ell((h[0], h[1] + 4.6, h[2] - .4), (14.0, 1.5, 13.4), y, HEAD + 100, 'straw', 1.)
-    R.ell((h[0], h[1] + 6.0, h[2] - .6), (9.5, 5.6, 9.2), y, HEAD + 100, ('straw', lambda a, b, c: (b > -.12) & (b < .24), 'brick'), 1.2, keep=lambda a, b, c: b > -.2)
-
-
-WARDROBE = dict(hair_bob=hair_bob, hair_short=hair_short, top_sweater=sweater, top_tee=tee, shoes_leather=shoes, shoes_boots=lambda R, J, y: shoes(R, J, y, 'brick', .62), bottom_trousers=trousers, bottom_skirt=skirt, set_raincoat=raincoat, hat_straw=hat)
+WARDROBE = dict(hair_bob=hair_bob, hair_short=hair_short, top_sweater=sweater, top_tee=tee, shoes_leather=shoes, bottom_trousers=trousers, bottom_skirt=skirt)
 EYES = {0: ((-4, 1), (3, 1)), 45: ((1, 1), (6, 1)), 90: ((6, 1),)}      # from the middle of the head: two by three dark pixels each
 
 
@@ -349,9 +333,7 @@ def spot(p, yaw):
 
 THINGS = dict(
     cup=(['.kkkkk..', 'kccccck.', 'kwwwwwkk', 'kwwwwwkk', 'kwwwwsk.', '.kwwsk..', '..kkk...'], dict(c='#6b3f2c', w='#fff3df', s='#d8c2a8')),
-    book=(['.kkkkkkkkkkk.', 'kwwwwwkwwwwwk', 'kwllwwkwwllwk', 'kwwwwwkwwwwwk', 'kwllwwkwwllwk', 'kwwwwwkwwwwwk', 'krrrrrkrrrrrk', '.kkkkkkkkkkk.'], dict(w='#fff3df', l='#b9a68e', r='#ab4540')),
-    can=(['....kkkk.....', '...kk..kk....', 'k.kkkkkkkk.kk', 'kkkbbbbbbkkbk', '.kbkblbbbkbk.', '..kkblbbbbk..', '...kblbbdk...', '...kbbbddk...', '....kkkkk....'], dict(b='#5876b0', l='#8aa7d6', d='#3b4e84')),
-    box=(['kkkkkkkkkkkk', 'koooottooook', 'koooottooook', 'kllllttllllk', 'kllllttllllk', 'klllllllddkk', 'kllllllldddk', 'kkkkkkkkkkkk'], dict(o='#f0cf98', l='#cf9f64', d='#a8763f', t='#fff3df')))
+    book=(['.kkkkkkkkkkk.', 'kwwwwwkwwwwwk', 'kwllwwkwwllwk', 'kwwwwwkwwwwwk', 'kwllwwkwwllwk', 'kwwwwwkwwwwwk', 'krrrrrkrrrrrk', '.kkkkkkkkkkk.'], dict(w='#fff3df', l='#b9a68e', r='#ab4540')))
 
 
 def write(a, path):
@@ -370,7 +352,7 @@ def main():
             R = Raster()
             J = joints(**POSES['sit'])
             body(R, J, i * 45, grey=True)
-            o[i * 64:i * 64 + 64] = R.draw(i in (0, 4))[0]
+            o[i * 64:i * 64 + 64] = R.draw(True)[0]
         return write(o, a.out)
     if a.what == 'things':
         for n, (rows, c) in THINGS.items():

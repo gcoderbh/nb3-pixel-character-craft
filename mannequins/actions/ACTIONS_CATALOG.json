@@ -164,5 +164,33 @@
       "ref2CardSE": "mannequins/actions/cards/ref2_uni_clap_cheer.png",
       "ref2CardNE": "mannequins/actions/cards/ref2_uni_clap_cheer_NE.png"
     }
-  ]
+  ],
+  "grid": [
+    160,
+    90
+  ],
+  "anchors": {
+    "stand": {
+      "pixel": [
+        32,
+        58
+      ],
+      "liesOn": "the ground point"
+    },
+    "sit": {
+      "pixel": [
+        32,
+        45
+      ],
+      "liesOn": "the seat"
+    },
+    "lie": {
+      "pixel": [
+        43,
+        57
+      ],
+      "liesOn": "the mattress under the hip"
+    },
+    "mirrored": "x becomes 63 - x"
+  }
 }

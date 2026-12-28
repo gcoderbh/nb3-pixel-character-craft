@@ -44,7 +44,7 @@ Then look at the new garment together with two or three old ones.
 
 ## Hair, hats, faces, bags
 
-`cut` knows clothes only. Hair, hats and faces sit on the head, and the head keeps its shape in all 56 cells: draw them once for each of the five directions and lay them on the head of every cell (its top is the first filled row of the cell in `body.png`). A one-sided thing such as a bag or a hairpin cannot be mirrored: it needs all eight directions. The samples `hair_bob`, `hair_short`, `hat_straw` and `face_calm` were made by `kit/figure.py` and show the format. A tall hat needs a cell higher than 64 and a layer of its own.
+`cut` knows clothes only. Hair, hats and faces sit on the head, and the head keeps its shape in all 56 cells: draw them once for each of the five directions and lay them on the head of every cell (its top is the first filled row of the cell in `body.png`). A one-sided thing such as a bag or a hairpin cannot be mirrored: it needs all eight directions. The samples `hair_bob`, `hair_short` and `face_calm` were made by `kit/figure.py` and show the format. Leave row 0 of the cell free: the body goes up one pixel while walking. What touches the edge keeps its line but looks one pixel flatter. A tall hat needs a cell higher than 64 and a layer of its own.
 
 `dress` puts layers on in the order of their names: `face_`, `shoes_`, `bottom_`, `top_` or `set_`, `hair_`, `hat_`.
 
