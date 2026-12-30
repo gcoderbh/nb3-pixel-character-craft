@@ -127,6 +127,8 @@ Give a photo, a drawing or one sentence. You get one figure that looks the same 
 
 **Say for example:** *“Use nb3-pixel-character-craft. Make my corgi: short legs, big ears, white chest. It shall walk and run in 8 directions.”*
 
+**Shall it do more than walk?** Sit down, lie down, sleep, eat, be stroked, each animal in its own manner: then let Nano Banana 3 design it freely first, without a skeleton. That way pets come out rounder and livelier. Three to four pictures, about US$0.10 for one pet; the walking legs are set by a tool of the skill, without another picture. → [Lovable pets, step by step](./skills/nb3-pixel-prop-craft/references/pets.md)
+
 Birds, fish and crabs belong to [part 4](#4-things-plants-and-small-animals), whales too.
 
 ## 3. Places
@@ -310,6 +312,7 @@ The kit is free. You pay only for pictures that Nano Banana 3 paints, at your ow
 | Character seen from above, walks in 4 directions | 4 | US$0.10 |
 | Character seen from the side, one movement | 2 | US$0.05 |
 | Pet, walks in 8 directions | 6 | US$0.15 |
+| Pet, designed freely, with sitting, lying and sleeping | 3–4 | US$0.08–0.10 |
 | One everyday action | 1–2 | US$0.03–0.05 |
 | New piece of clothing | 2 | US$0.05 |
 | Painted thing | 1 | US$0.03 |

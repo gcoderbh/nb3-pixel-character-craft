@@ -11,7 +11,8 @@ Contents: 1 Choose the way · 2 Several poses, drawn · 3 One drawing, bent · 4
 | birds, cats, crabs, penguins, small walkers | draw several poses at once (section 2) | legs and wings have another shape at every step |
 | fish, jellyfish, turtles, small whales, everything that swims | one good drawing, bent by code into a whole loop (section 3) | every frame is the same animal, no colour jumps |
 | the star of a scene, larger than a door: whale, dragon | a 3D body with a backbone, posed in the browser (section 5) | a flat picture cannot turn, roll or open its mouth |
-| cats and dogs as pets that walk in 8 directions | the skill `nb3-pixel-character-craft` | it has a skeleton for four legs and finished breeds |
+| **a pet close to the player**: walks, sits down, lies down, sleeps, eats, is stroked | `references/pets.md` | painted freely it is lovable; over a grey model it stays stiff |
+| cats and dogs that only walk and run in 8 directions, quickly | the skill `nb3-pixel-character-craft` | it has a skeleton for four legs and finished breeds |
 
 Under 100 px, or seen from one side only: draw it. In between (dolphin, horse, big dog): draw 6 to 8 pictures first, look at them, and build a body only if that is not enough.
 

@@ -3,12 +3,12 @@ name: nb3-pixel-prop-craft
 description: >-
   Makes single pieces of 2:1 isometric pixel art for a game: a prop, a piece of furniture, a stall, a
   vehicle or a plant (built in Blender, or painted by Nano Banana 3 and brought back to the pixel grid),
-  a small animal or another loop as clean frames, and the checks for all of them. Use it whenever
+  a small animal, a pet with all its poses or another loop as clean frames, and the checks for all of them. Use it whenever
   somebody wants a new object, furniture, plant, animal or sprite animation in the look of an existing
   pixel game, wants a painted sheet cut into clean sprites, wants an old prop repainted without changing
   its outline, or asks why a sprite is blurred, has pink rims, trembles or has the wrong size, even if
   they only say "draw me a chair for the game".
-  新物件、家具、摆件、道具、植物、小动物、循环动画、抠图、去粉边、对齐像素格、精致一点。
+  新物件、家具、摆件、道具、植物、小动物、可爱的宠物、循环动画、抠图、去粉边、对齐像素格、精致一点。
   Not for a whole place or map, not for people and their clothes.
 license: Pictures CC0-1.0, code and text MIT. See LICENSE.
 compatibility: Python 3.12 with numpy, scipy, Pillow (and numba for the 3D way). Blender 5.2 for props built in 3D; an image model that takes pictures (Nano Banana 3) for painted ones. Cutting, bending and checking need neither.
@@ -29,9 +29,10 @@ What comes out can go straight into a game: PNG with a clear background, the rig
 | a new prop, furniture, a stall | build the shape in 3D → pixels; if it stands close to the eye, let the image model paint its surface afterwards | `references/props.md` |
 | a prop with a hand-painted finish; a painted sheet cut into sprites | card on magenta → image model → back to the pixel grid | `references/image-model.md` |
 | a small animal, a fish, a bird, any loop of a few pictures | draw the poses in one row, or bend one drawing by whole pixels | `references/animals.md` |
+| a lovable pet with a whole life: sits down, lies down, sleeps, eats, is stroked | a free design first, then the poses at true size, then letters one can mend by hand | `references/pets.md` |
 | a big animal (whale, dragon) | a body with a backbone, posed while the game runs | `references/animals.md`, section 5 |
 
-**Another skill is the right one** for a whole place with light, water and ground to walk on (`nb3-pixel-scene-craft`), for characters and pets that walk in 8 directions (`nb3-pixel-character-craft`), and for clothes on one body (`nb3-pixel-paperdoll-craft`). If one of them is not installed, say so.
+**Another skill is the right one** for a whole place with light, water and ground to walk on (`nb3-pixel-scene-craft`), for characters, and for pets that only walk and run in 8 directions (`nb3-pixel-character-craft`), and for clothes on one body (`nb3-pixel-paperdoll-craft`). If one of them is not installed, say so.
 
 ## Rules
 
@@ -97,6 +98,7 @@ $PY $SKILL/scripts/starter_animal.py cells gull_sheet.png frames gull --row 0 --
 | --- | --- | --- |
 | a prop | `check_sprite.py X.png --metres WX WY H` | 0 half-clear pixels; darkest tone 24 or more; lone pixels 2 % or less; under 1 % backdrop colour on the rim; at most 48 tones (freshly painted ones have 18 to 30) |
 | a loop | `check_sprite.py --loop F_0.png F_1.png … [--foot]` | the step from the last to the first picture is at most 1.6 times a usual one; the feet stay on one row |
+| the sheet of a pet | `check_pet_sheet.py SHEET.png --cell 40 --loops 0-7,8-15` | no FAIL: nothing cut off, no crumbs; look at every WARN: stiff head, sliding hop, equal drawings, another outline |
 | a repainted prop | `prop_tool.py sheet` or `over` print it | nothing moved; shape 0.90 or more the same (thin things such as chairs: 0.65 is fine) |
 
 Then look yourself: once at real size, once at 3x, once in the scene. When you hand it over, say what you made, what you looked at and what you did not check.
@@ -116,8 +118,8 @@ Then look yourself: once at real size, once at 3x, once in the scene. When you h
 
 | Path | Holds |
 | --- | --- |
-| `references/` | the three guides of the table above; read the one you need |
-| `scripts/` | `preflight starter_prop prop_tool check_sprite starter_animal toapis_nb3` |
+| `references/` | the four guides of the table above; read the one you need |
+| `scripts/` | `preflight starter_prop prop_tool check_sprite starter_animal pet_sheet pet_walk check_pet_sheet toapis_nb3` |
 | `kit/` | the parts for the 3D, the pixel stage, the cutting. The same files as in `nb3-pixel-scene-craft`, so a prop made here fits into its scenes |
 | `samples/` | what the commands above need, and pictures made with this skill |
 | `tests/` | `python3 -m unittest discover -s SKILL/tests` |
