@@ -12,6 +12,14 @@
 
 <p align="center"><b>Build a whole street, and let people live in it.</b><br>They walk, sit down and wave. This street is from the author's own game.</p>
 
+<p align="center"><img src="./docs/home/game/greenhouse_day.webp" width="100%" alt="A glasshouse library of two floors with a garden: shelves, reading steps, a tree in the middle, a stream, flower beds"></p>
+
+<p align="center"><b>New: a place that is lovely from far, and from near.</b><br>A library in a glasshouse, with a garden. 23 seats, two floors, and you can walk everywhere. Now come closer:</p>
+
+<p align="center"><img src="./docs/home/game/greenhouse_details.webp" width="100%" alt="Ten details, four times enlarged: the entrance porch, bookshelves with wisteria, reading steps, a curved stair, a bridge over a stream, a tea bar, a long table, two flower beds, a cat asleep under the tree"></p>
+
+<p align="center"><a href="#a-place-that-is-rich-from-near"><b>How it was made</b></a></p>
+
 ## You say it, you get it
 
 <table>
@@ -37,7 +45,7 @@
 </tr>
 </table>
 
-*Which pictures come with the kit? The characters, the pets and the water mill below. The street, park, café, library, home and outfits are screenshots of the author's own game: they show how far the same way of working can go. Their art is not in this repository.*
+*Which pictures come with the kit? The characters, the pets and the water mill below. The street, park, café, libraries, home and outfits are screenshots of the author's own game: they show how far the same way of working can go. Their art is not in this repository.*
 
 ## Start in three steps
 
@@ -175,9 +183,26 @@ It is made by code alone, without one paid picture. You run it once, you walk ab
 
 **Another way:** you already have a grey 3D model or a flat plan? Then Nano Banana 3 can paint over it, tile by tile. You get one picture in one light. This way also exchanges one single thing in a finished picture.
 
-**You need:** Blender 5.2 (free). Heron Mill takes about ten minutes of computer time. A large place of your own is real work, for the agent as well.
+### A place that is rich from near
 
-**Cost:** the first way free, painted things of your own about US$0.03 each. The second way about US$0.23 for a small picture (640 × 360), US$1.05 for a large one (1280 × 720), plus repairs.
+<p align="center"><img src="./docs/home/game/greenhouse_night.webp" width="100%" alt="The glasshouse library at night, with warm lamps inside and in the garden"></p>
+
+Many pictures look good until you zoom in. This is the way that also holds from near:
+
+1. **Three sketches.** You choose one.
+2. **Space first.** Plain blocks show how large everything is, where one walks and where one sits. Doors, chairs and pots stand right before anything is painted.
+3. **One ground, piece by piece.** Floor, lawn and paths are painted in small windows. Each one sees its finished neighbour, so patterns run on.
+4. **Everything that hides people is a thing of its own:** chairs, stairs, trees, the porch. So people sit on it and walk behind it.
+5. **Small things last,** painted right on the finished shelf or table: few, large, each with a little story.
+6. **A last look at 4 times,** tile by tile: is something cut, who stands in front, is it the right size beside a person?
+
+It needs an image model, about 40 to 85 pictures for a house with a garden (US$1 to 2). Proven on this one place so far, by day and at night.
+
+→ [The whole way, with everything that went wrong](./skills/nb3-pixel-scene-craft/references/painted-windows.md)
+
+**You need for the first way:** Blender 5.2 (free). Heron Mill takes about ten minutes of computer time. A large place of your own is real work, for the agent as well.
+
+**Cost:** the first way free, painted things of your own about US$0.03 each. Painting over a grey model about US$0.23 for a small picture (640 × 360), US$1.05 for a large one (1280 × 720), plus repairs. The rich way US$1 to 2 for a house with a garden.
 
 **Say for example:** *“Use nb3-pixel-scene-craft. Run Heron Mill and show it to me. Then make it a seaside village with a small bridge and a tea stall, in morning, sunset and night.”*
 
@@ -368,6 +393,6 @@ You are the agent that reads this for somebody? Do it like this.
 
 Pictures are [CC0](./LICENSE): use them in your game, free, no credit needed. Code and text are MIT.
 
-Not free, only to look at, all rights reserved: the screenshots of the author's game, which are all pictures in `docs/home/game/` and `skills/nb3-pixel-paperdoll-craft/samples/in_a_game.gif`.
+Not free, only to look at, all rights reserved: the screenshots of the author's game, which are all pictures in `docs/home/game/` and `skills/nb3-pixel-scene-craft/samples/game/`, and `skills/nb3-pixel-paperdoll-craft/samples/in_a_game.gif`.
 
 *This repository used to be called `nb3-pixel-character-craft`. Old links still work, and nothing you installed has to change.*

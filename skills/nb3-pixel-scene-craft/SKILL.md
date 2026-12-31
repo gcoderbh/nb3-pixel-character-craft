@@ -5,17 +5,19 @@ description: >-
   code becomes a finished place with morning, sunset and night really relit, moving water, smoke,
   birds and lamps, plants in the wind, ground to walk on, things to walk behind, seats. Road 2, painted
   master: Nano Banana 3 paints one flat picture in overlapping tiles over a greybox (Blender, Three.js,
-  SketchUp) or a flat layout, and repairs or exchanges single things in a finished map. Use it whenever
+  SketchUp) or a flat layout, and repairs or exchanges single things in a finished map. Road 3, painted
+  windows: a rich place that looks hand-painted from far and near, ground painted window by window,
+  every chair, stair and tree a thing of its own, walkable. Use it whenever
   somebody wants a new scene, map, street, room, harbour or level background, wants an existing one to
   come alive, get other times of day, become walkable or lose seams and blur, or has a grey model that
   shall become pixel art, even if they only say "make me a new place".
-  新场景、像素场景、地图、灰模转像素、早中晚灯光、让场景动起来、可行走地面、修接缝。
+  新场景、像素场景、地图、灰模转像素、早中晚灯光、让场景动起来、可行走地面、修接缝、近看也精致、空间感。
   Not for a single prop, plant or animal, nor for a character.
 license: Pictures CC0-1.0, code and text MIT. See LICENSE.
-compatibility: Road 1 needs Blender 5.2 and Python 3.12 with numpy, scipy, numba and Pillow; Node 22 and Chrome for tests and films. Road 2 needs Python and an image model that takes pictures (Nano Banana 3).
+compatibility: Road 1 needs Blender 5.2 and Python 3.12 with numpy, scipy, numba and Pillow; Node 22 and Chrome for tests and films. Roads 2 and 3 need Python and an image model that takes pictures (Nano Banana 3).
 ---
 
-# Pixel scenes (`nb3-pixel-scene-craft`, V7.0)
+# Pixel scenes (`nb3-pixel-scene-craft`, V7.1)
 
 ![Heron Mill, the scene this skill starts you with, in all three lights](samples/heron_mill_day.gif)
 
@@ -25,15 +27,15 @@ This is **Heron Mill**, the starter: built, lit, moved and made walkable by the 
 
 ## Which road
 
-| | **Road 1: living scene** (new) | **Road 2: painted master** (V6.2, complete) |
-| --- | --- | --- |
-| Result | three times of day, movement, walkable, depth for every pixel | one flat picture in one light |
-| Made by | 3D in code, rendered with one sample per game pixel; finished sprites stood into it | the image model, tile by tile (Domino Reforge), over a grey model or a flat layout |
-| Take it for | every place people play in | one room or key picture; there is no 3D; one thing in a finished picture has to change |
-| Cost | computer time. Paid pictures only for objects of your own, if you want any (2 to 3 US cents each) | 9 pictures for 640 x 360, 42 for 1280 x 720, plus repairs |
-| Read | `references/living-scene.md` | `references/painted-master.md` |
+| | **Road 1: living scene** | **Road 2: painted master** (V6.2, complete) | **Road 3: painted windows** (new) |
+| --- | --- | --- | --- |
+| Result | three times of day, movement, walkable, depth for every pixel | one flat picture in one light | looks painted by hand from far and near; walkable, seats, depth; day, and a graded night |
+| Made by | 3D in code, rendered with one sample per game pixel; finished sprites stood into it | the image model, tile by tile (Domino Reforge), over a grey model or a flat layout | a bare greybox for size; ground painted in waves of windows; every thing that hides people on its own; small things painted in place |
+| Take it for | places that must live: light, water, wind; no image model at hand | one room or key picture; there is no 3D; one thing in a finished picture has to change | a place full of things that people look at from near: library, shop, home, garden |
+| Cost | computer time. Paid pictures only for objects of your own, if you want any (2 to 3 US cents each) | 9 pictures for 640 x 360, 42 for 1280 x 720, plus repairs | about 40 to 85 pictures, US$1 to 2, for a house with a garden |
+| Read | `references/living-scene.md` | `references/painted-master.md` | `references/painted-windows.md` |
 
-When nobody said which: Road 1. Do not mix them in one picture. A painted tile has one light baked in, and every repaint moves something.
+When nobody said which: Road 3 if there is an image model and the place shall look rich from near, else Road 1. Road 1 is proven on several places, Road 3 on one so far: say so. Do not mix Road 2 with the others in one picture. A painted tile has one light baked in, and every repaint moves something.
 
 **Another skill is the right one** for
 - a single prop, plant or small animal: `nb3-pixel-prop-craft`
@@ -43,13 +45,13 @@ When nobody said which: Road 1. Do not mix them in one picture. A painted tile h
 
 If one of them is not installed, say so and go on with what is described here.
 
-## Rules for both roads
+## Rules for all roads
 
 1. **The 3D decides place, size and light.** The image model copies every mistake of the model. Look at the bare 3D at 200 % before you paint or render large.
 2. **Break the box.** No plain rectangle, three wall heights, two or three levels of ground, one round or 45 degree thing. A flat box stays flat, however well it is painted. → `references/anti-shoebox-and-scale.md`
 3. **Camera:** orthographic, azimuth 45, elevation 30.0 (not 35.264), 32 px per metre. A figure is 57 px tall.
 4. **One art pixel = one picture pixel.** No smooth scaling, no turning, no half steps, no second pixel size in one picture.
-5. **Outlines** are one pixel and dark plum, brown or dark green, never pure black. Three to four flat tones per material.
+5. **Outlines** are one pixel, never pure black: a dark tone of the thing's own colour (leaves dark green, stone warm brown, steel slate). A line between two things belongs to the one in front. Three to four flat tones per material.
 6. **Only own or licensed pictures go to the image model**, never one of another game, not even "only for the style". Its shapes creep in, and it is not yours.
 7. **Pictures cost money.** Say how many and what they cost, and wait for a yes. One order at a time, one retry after 15 seconds on error 503, none on 429. The key stays in a file outside of the project and is never printed.
 8. **No people, no interface, no readable text** in the picture of a place.
@@ -88,7 +90,20 @@ Start with 640 x 360 (nine tiles), paint one pilot tile, show it at 300 %, go on
 
 Ground stays neutral grey (R − B at most 18), trees are left out of the model and set in as sprites, every tile is painted 5.25 times enlarged (256 x 144 → 1344 x 756). The why, all commands and the prompts are in `painted-master.md` and the files it names.
 
-**Ordering pictures**, both roads: an image tool of your own agent that takes pictures (Antigravity's answers in 1344 x 756 by itself), or `scripts/toapis_nb3.py` with a ToAPIs key, or by hand through a web page. Files that come back as JPEG: `--extract median` with `atomic_domino.py commit`.
+**Ordering pictures**, Roads 2 and 3: an image tool of your own agent that takes pictures (Antigravity's answers in 1344 x 756 by itself), or `scripts/toapis_nb3.py` with a ToAPIs key, or by hand through a web page. Files that come back as JPEG: `--extract median` with `atomic_domino.py commit`.
+
+## Road 3 in short
+
+![a corner laid back to flat colours, and finished](samples/game/flat_to_final.webp)
+
+1. **Three sketches**, one is chosen. **Bare greybox** at true scale, no furniture in it.
+2. **Space** as plain blocks: size of the whole, groups, calm middle, ways, seats somebody would choose. Walk map before beauty.
+3. **Ground** back to one flat colour per material, then painted in waves of windows. A window is always 384 x 216 art pixels, 7 times enlarged; each sees its finished neighbour.
+4. **Things of their own** from measuring blocks on magenta: the block gives size and place, the words give the design.
+5. **Small things** inside the finished scene: few, large, mixed, with a little story.
+6. **Every picture you send**, the example too, has pixels of the same size. `window_tools.py grid` before and after every order: what is not on your grid is not used.
+7. **Take over** with `window_tools.py take`; it warns when something was cut.
+8. **Person on every seat, person beside every thing**, night, then the last look: tile by tile at 4x, with the list in `painted-windows.md` 10.
 
 ## Checks before you show it
 
@@ -109,21 +124,23 @@ Then look yourself, region by region, at 3x.
 | `references/movement.md` | before anything moves: water, wind, smoke, lamps, animals, film |
 | `references/walkable.md` | walking, sitting, standing behind things, light on people, use in a game |
 | `references/painted-master.md` | Road 2: rules, modes A, B, C with commands, what is new since V6.2 |
-| `references/v62-studio-production-gates.md` | Road 2: ladder of sizes, tools, audit, several zones; section 3 for both roads |
+| `references/painted-windows.md` | Road 3 from start to end: order of work, space, what to send, waves, things, small things, drawing rules, last look, what went wrong and why |
+| `references/v62-studio-production-gates.md` | Road 2: ladder of sizes, tools, audit, several zones; section 3 for all roads |
 | `references/mode-greybox-prompts.md`, `mode-pure2d-prompts.md` | the prompts of Road 2, word for word |
 | `references/lossless-525x-reforge-and-extract.md` | Mode C: exchange furniture without touching the rest |
-| `references/anti-shoebox-and-scale.md`, `blender-greybox-handoff.md` | before modelling, both roads |
+| `references/anti-shoebox-and-scale.md`, `blender-greybox-handoff.md` | before modelling, all roads |
 
 | Folder | Holds |
 | --- | --- |
 | `kit/` | the scene kit, copied into every project as `_kit`: parts, pixel stage, water, library of 30 things, the page |
 | `starter_scene/` | Heron Mill, the small finished scene |
-| `scripts/` | `new_project check_scene` (Road 1) · `maps_from_passes domino_v52 atomic_domino domino_tile_tools audit_map_completeness patch_1to1 asset_extractor_v2 qa_scene_audit water_25d_utils threejs_7pass_template` (Road 2) · `toapis_nb3` (orders pictures, both) |
-| `tests/` | `python3 -m unittest discover -s SKILL/tests` for the tile tools |
-| `samples/` | pictures made with this skill |
+| `scripts/` | `new_project check_scene` (Road 1) · `maps_from_passes domino_v52 atomic_domino domino_tile_tools audit_map_completeness patch_1to1 asset_extractor_v2 qa_scene_audit water_25d_utils threejs_7pass_template` (Road 2) · `window_tools` (Road 3: `card grid back take beside`) · `toapis_nb3` (orders pictures, all) |
+| `tests/` | `python3 -m unittest discover -s SKILL/tests` for the tile and window tools |
+| `samples/` | pictures made with this skill. `samples/game/` shows the author's own game and is not free to use |
 
 ## Known limits
 
 - Three lights are proven outdoors. For an indoor scene at sunset and night plan time for trying.
+- Road 3 is proven on one place. Its night is a graded day, it has no sunset, and there is no ready script for its depth, walk map and page: the guide says how they work.
 - At most two walkable floors above each other.
 - Big animals (whale, dragon) are described as a method (`movement.md` 9). There is no generator for one.

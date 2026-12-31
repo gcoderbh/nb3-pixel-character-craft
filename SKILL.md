@@ -26,6 +26,7 @@ This file is the **character skill**. The same folder holds three sister skills.
 |---|---|
 | a person, a four-legged pet, a walk / run / idle / action sheet · 角色、宠物、走路动作 | **this file** |
 | a **whole place**: room, street, harbour, map, greybox → pixels, morning / sunset / night, moving water, ground to walk on · 场景、地图、灯光、动起来 | [`skills/nb3-pixel-scene-craft/SKILL.md`](./skills/nb3-pixel-scene-craft/SKILL.md) |
+| a place that looks **painted by hand from far and near**, full of small things: library, shop, home, garden · 近看也精致的场景 | [`painted-windows.md`](./skills/nb3-pixel-scene-craft/references/painted-windows.md) |
 | **one thing**: prop, furniture, food, plant, bird, fish, crab, a painted sheet cut into sprites, a sprite that is blurred or has pink rims · 道具、家具、植物、小动物、抠图 | [`skills/nb3-pixel-prop-craft/SKILL.md`](./skills/nb3-pixel-prop-craft/SKILL.md) |
 | a **lovable pet with a whole life**: sits down, lies down, sleeps, eats, is stroked; or pets that look stiff, as if made by code · 可爱的宠物、坐下、趴下、睡觉、宠物太僵 | [`pets.md`](./skills/nb3-pixel-prop-craft/references/pets.md) |
 | **people and furniture together**: seat height, sitting down, two on a sofa, what is drawn in front, doors, counters · 人和家具怎么配合 | [`figures-and-objects.md`](./skills/nb3-pixel-paperdoll-craft/references/figures-and-objects.md) |

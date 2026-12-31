@@ -9,7 +9,7 @@ The model used here is Nano Banana 3. Any other that takes pictures and a text w
 ## 1. When
 
 - **Yes:** a single prop that needs a hand-painted material; plants, cloth, animals; a group of small things in one style.
-- **No:** a whole scene. Tried five times: things moved, edges went soft, the three lights no longer matched. The 3D makes the scene, the image model paints single things.
+- **No:** a whole scene at once. Tried five times: things moved, edges went soft, the three lights no longer matched. A scene is built in 3D, or painted window by window (`painted-windows.md` of `nb3-pixel-scene-craft`).
 - Form, size and place are fixed by the 3D or the old picture; the model paints only the surface. So the answer lies on the same pixels.
 
 Proven: 52 things of one large room, from a suitcase to a carriage, on six cards. Every one came back with shift 0, and 33 of them covered their own shape to 99 % or more.
@@ -55,6 +55,9 @@ View, grid, outline, light and backdrop are in `card.txt` already (from `kit/nbp
 - Names of colours, not "beautiful colours": honey, teal, coral, sage.
 - No names of games or artists.
 - **As second picture take the best piece of art you have made yourself.** The material gets clearly better. For a tree show a tree, for cloth show cloth.
+- **Both pictures must have pixels of the same size.** A second picture that is enlarged more than the card pulls the answer onto its own, larger squares; on your grid it then has pixels of two sizes. Put your example on a canvas as large as the card and enlarge both alike. Measure every answer before you use it (section 7).
+- **Long thin parts look like a saw** (slats, rails, steps). Ask for members four to five pixels thick with three tones, round ends, an outline only outside.
+- **Few and large small parts:** a book 4 to 6 pixels wide, a blossom 6 to 11. Finer than one pixel becomes mud.
 
 One card holds up to about 20 things with 16 px of air between them. Painting small things together keeps their style together and costs less.
 

@@ -18,7 +18,7 @@ Commands are run from the top folder of the repository.
 
 ## 🫀 What's New in **V3.1** (`v3.1.0`)?
 
-1. **🏠 One home**: the scene skill (now **V7.0**), and the new prop and paper-doll skills live in `skills/`. `studio_64` characters, paper dolls, props and scenes share one scale (a person is 57 px tall, 32 px are one metre), one ground row and one camera, so a character, a chair and a street from different folders fit together at once.
+1. **🏠 One home**: the scene skill (now **V7.1**, with a third road: [places painted window by window](../skills/nb3-pixel-scene-craft/references/painted-windows.md)), and the new prop and paper-doll skills live in `skills/`. `studio_64` characters, paper dolls, props and scenes share one scale (a person is 57 px tall, 32 px are one metre), one ground row and one camera, so a character, a chair and a street from different folders fit together at once.
 2. **🫀 [Living Motion Guide](../references/living-motion-guide.md)** for characters: exact walk and run speeds of every archetype, breathing and blinking, how to sit on a chair without floating, actions as *poses × rhythm × a thing in the hand*, and the mistakes no QC number finds.
 3. **🧩 Claude Code plugin marketplace**: add the repository once, then install all four skills or one.
 

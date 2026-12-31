@@ -9,7 +9,7 @@ One flat picture, painted by the image model in overlapping tiles (the Domino Re
 - There is only a flat picture and no 3D model (Mode B).
 - One thing in a finished flat picture has to be exchanged or repaired (Mode C).
 
-**When it is not:** the place needs three times of day, moving parts, or things people walk behind. A painted tile has one light baked in and every repaint moves something. Take Road 1 (`living-scene.md`).
+**When it is not:** the place needs three times of day, moving parts, or things people walk behind. A painted tile has one light baked in and every repaint moves something. Take Road 1 (`living-scene.md`), or Road 3 (`painted-windows.md`) when it shall look painted from near as well.
 
 Contents: 1 Rules · 2 Mode A, from a grey model · 3 Mode B, from a flat picture · 4 Mode C, change one thing · 5 What comes after · 6 What is new since V6.2
 
