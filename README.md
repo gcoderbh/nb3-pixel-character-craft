@@ -189,20 +189,24 @@ It is made by code alone, without one paid picture. You run it once, you walk ab
 
 Many pictures look good until you zoom in. This is the way that also holds from near:
 
-1. **Three sketches.** You choose one.
-2. **Space first.** Plain blocks show how large everything is, where one walks and where one sits. Doors, chairs and pots stand right before anything is painted.
-3. **One ground, piece by piece.** Floor, lawn and paths are painted in small windows. Each one sees its finished neighbour, so patterns run on.
-4. **Everything that hides people is a thing of its own:** chairs, stairs, trees, the porch. So people sit on it and walk behind it.
-5. **Small things last,** painted right on the finished shelf or table: few, large, each with a little story.
-6. **A last look at 4 times,** tile by tile: is something cut, who stands in front, is it the right size beside a person?
+1. **A story.** Three ideas in words, you choose one.
+2. **A grey version one can walk in.** Plain blocks show how large everything is, where one walks and where one sits. Everything stands right before anything is painted.
+3. **Standards.** One master hedge, one master bench, one master paving. Every later one is made after it, so nothing changes its style from corner to corner.
+4. **The design** of the whole place. You choose again.
+5. **One corner to the very end:** painted, by day and at night, with people who sit and walk behind things, on a real phone.
+6. **The rest, area by area.** Every picture is compared with its master before it is set in.
+7. **Light and life:** sunset, night, water, wind, animals.
+8. **A last look at 4 times,** tile by tile: is something cut, who stands in front, is it the right size beside a person?
 
-It needs an image model, about 40 to 85 pictures for a house with a garden (US$1 to 2). Proven on this one place so far, by day and at night.
+It needs an image model: about 85 pictures (US$2) for a house with a garden, 95 to 150 (US$2.40 to 3.80) for a large park. The way was found on two places; this order of steps is what we learnt from them, and the next place will be the first that is made in it from the start.
+
+<p align="center"><img src="./skills/nb3-pixel-scene-craft/samples/game/three_lights.webp" width="100%" alt="The tree in the library in the morning, at sunset and at night"></p>
 
 → [The whole way, with everything that went wrong](./skills/nb3-pixel-scene-craft/references/painted-windows.md)
 
 **You need for the first way:** Blender 5.2 (free). Heron Mill takes about ten minutes of computer time. A large place of your own is real work, for the agent as well.
 
-**Cost:** the first way free, painted things of your own about US$0.03 each. Painting over a grey model about US$0.23 for a small picture (640 × 360), US$1.05 for a large one (1280 × 720), plus repairs. The rich way US$1 to 2 for a house with a garden.
+**Cost:** the first way free, painted things of your own about US$0.03 each. Painting over a grey model about US$0.23 for a small picture (640 × 360), US$1.05 for a large one (1280 × 720), plus repairs. The rich way about US$2 for a house with a garden.
 
 **Say for example:** *“Use nb3-pixel-scene-craft. Run Heron Mill and show it to me. Then make it a seaside village with a small bridge and a tea stall, in morning, sunset and night.”*
 

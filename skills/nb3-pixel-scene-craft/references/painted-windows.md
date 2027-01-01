@@ -2,36 +2,84 @@
 
 The way to a place that looks painted by hand from far **and** from near, in which people walk, sit and disappear behind things.
 
-Proven on one place so far: a glasshouse library of two floors with a garden, 1630 x 1110 art pixels, 23 seats, day and night, about 85 pictures, a little over US$2 (all detours included; our guess for a second place is about half). It was drawn, thrown away and drawn again until it held; what is written here is what was left over.
+Proven on two places: a glasshouse library of two floors with a garden (1616 x 976 art pixels, 27 seats, about 85 pictures, a little over US$2) and a hill park with a lake, cliffs and a tea house (1920 x 1200, 21 seats, 152 pictures, about US$3.80). Both have morning, sunset and night, people walk in them behind things, and both run in a test copy of the author's game at 60 pictures a second on a computer (a real phone was not measured). Both were drawn, thrown away and drawn again until they held. The order of work in section 1 is what we would do from the first day now; we expect about 95 pictures for a park of that size. **No place has been made in this order from start to end yet.**
 
 ![the same corner: ground laid back to one colour per material, and finished](../samples/game/flat_to_final.webp)
 
 **The idea in four sentences.** One place is painted as *one* ground, in small windows that each see their finished neighbour. Everything that moves, is sat on or hides people is a thing of its own. Small things are painted *inside* the finished scene, so light and colour fit by themselves. Space comes first, then beauty: a door in the wrong place stays wrong, however well it is painted.
 
-**Take it when** there is an image model at hand and the place shall look rich when somebody zooms in. **Do not take it when** nothing may be paid, or when morning, sunset and night must be three real lights: that is Road 1.
+**Take it when** there is an image model at hand and the place shall look rich when somebody zooms in. **Do not take it when** nothing may be paid, or when the shadows must turn with the sun: that is Road 1. Here sunset and night are the day picture in other colours, with real pools of light round the lamps.
 
-Contents: 1 Order of work · 2 Space · 3 The pictures you send · 4 Ground in waves · 5 Things · 6 Small things · 7 Taking it over · 8 Rules of drawing · 9 In front, behind, seats, night · 10 Last look · 11 What went wrong and why · 12 Money
+Contents: 0 The bar, and one standard for each kind of thing · 1 Order of work · 2 Space · 3 The pictures you send · 4 Ground in waves · 5 Things · 6 Small things · 7 Taking it over · 8 Rules of drawing · 9 In front, behind, seats, night · 10 Last look · 11 What went wrong and why · 12 Money
 
 `W` below stands for `python3 SKILL/scripts/window_tools.py`.
 
 ---
 
+## 0. The bar, and one standard for each kind of thing
+
+**The bar: good from far AND good from near, everywhere.** Measure yourself against finished games in which both hold, for example Witchbrook and Habbo: from far the place is one picture, from near every small thing is drawn with care and belongs to the same world. A place that is lovely as a whole and muddy, stuck together or mixed in style at 4x is **not finished**, however good the overview looks. (Look at such games and measure them; their pictures are not sent to the painter.)
+
+Three looks before anything is shown. One "no" is enough to go back:
+
+| Look | Ask |
+| --- | --- |
+| **Far**, the whole place | Does it read as one place? Does one thing jump out by its style? |
+| **Play size**, one phone screen | Do neighbours look like the work of one hand? |
+| **Near**, every tile at 4x | Is every leaf, slat and stone clear? Would this piece stand beside the best one you have? |
+
+Judge with the eye first. A number (sharpness, lone squares) can pass while the thing is ugly.
+
+**One kind of thing, one standard.** Every window is a new painting, and the painter invents its hedge anew each time. We found four hedges, four clipped bushes, three pavings and two bench angles in one park, each fine alone. So:
+
+1. **List the kinds** in the place before the first order: hedge, bench, paving, edging, wall, shadow, rose, wood.
+2. **One master piece for each**, chosen by the owner of the game from pieces side by side at 4x.
+3. **Write its card:** height and width, angle, size of the smallest part counted in squares ("leaves 2 to 3 squares"), its tones as colour values from dark to light, its outline, its shadow.
+4. **No order without a card** for every kind in the window. The master stands in the window or on picture 2, *and* the card stands in the words. A neighbour in the window alone is not enough: the painter took over the greens and still made the leaves twice as large.
+5. **After every picture put all pieces of that kind in one row** at 4x. Whoever can tell which is the new one has found a fault.
+
+**Five more rules, paid for with repeats:**
+
+- **The input is flat, never a soft sketch.** A blurred draft comes back as a sharpened blur.
+- **For plants the flat patch is an empty place, not a drawing.** Uneven edges, big uneven patches, and say so. Ruled edges come back as a green wall, one dot for each blossom as a string of pearls.
+- **Everything with straight edges is measured before it is shown:** long edges fall 1 for every 2 sideways, on both axes.
+- **A program never touches the look of a thing.** No drawing, mirroring, recolouring or smoothing. A weak piece is painted again in its place. And nothing is added that was not in the design somebody said yes to.
+- **When something is taken away, look at what it was hiding.** A bed behind an old hedge ended in a straight cut.
+
+(The cards were made late in the park, after the first round had failed the near look. From then on hedges, benches and arches held from far and near. That is why they are step 3 now, before anything large is painted.)
+
+---
+
 ## 1. Order of work
 
-| | Step | Done when |
-| --- | --- | --- |
-| 1 | **Three sketches** of the whole place, freely designed, 16:9 | the person has chosen one |
-| 2 | **Bare greybox** at true scale: walls, openings, steps, floors, water, paths. No furniture | sizes and ways are right |
-| 3 | **Space**: groups of things as plain blocks, walk map, seats | section 2 holds |
-| 4 | **Ground**: one flat colour per material, painted in waves of windows | every tile looks good at 3x |
-| 5 | **Things of their own** at exact size | a person stands beside each of them |
-| 6 | **Small things**, painted in the finished scene | each can be named at 3x |
-| 7 | **Light, depth, seats, night**, a page to walk about in | a person sat on every seat |
-| 8 | **Last look**, tile by tile at 4x | section 10 has no finding left |
+Eight steps. After the first five somebody else says yes (the owner of the game), and each yes is about something that is cheap to change *now* and dear later. Pictures are counted for a park of 1920 x 1200.
 
-Show steps 1, 3, the first finished corner of step 4, and 8. In between go on by yourself.
+| | Step | What is shown | Done when | Pictures |
+| --- | --- | --- | --- | --- |
+| 1 | **Story.** Who comes here, what for, what has just happened? One main thing, three to five heights | three stories in words, each with a rough plan | one is chosen | 0 |
+| 2 | **Grey version one can walk in.** Bare blocks at true scale; people walk, sit and stand behind things in it | the grey place, with a person walking | ways are two people wide, every seat is one somebody would choose (section 2) | 0 |
+| 3 | **Standards.** One master piece and a card for each kind of thing that comes back: hedge, bench, paving, wall, tree, lamp | the masters in one row at 4x, beside a person | section 0 holds for each | 2 to 3 |
+| 4 | **Design** of the whole place, painted over the grey version | up to three designs | one is chosen. What is not in it is not added later without asking | 3 |
+| 5 | **One corner to the very end:** ground, things, small things, in front and behind, lamps at night, one animal, in the game, on a real phone | the corner itself | it is good from far and near, by day and at night | 4 to 6 |
+| 6 | **All the rest, one area at a time.** Every picture passes the gate below before it is set in | finished areas, not single pictures | no area has an open finding | about 75 |
+| 7 | **Light and life:** sunset, night, water, wind, animals | the place in three lights, moving | section 9 | 0 |
+| 8 | **Last look**, then into the game, closed to players until somebody opens it | the place in the game | sections 0 and 10 have no finding left | keep 10 |
 
-The greybox of step 2 stays **empty**. A greybox full of furniture boxes ties the painter's hands, and the result looks like boxes.
+Between two yeses go on by yourself.
+
+**Why this order.** In our first two places the standards came after the ground, and hiding, seats and night came last. So hedges were painted three times, a road was too narrow after it was beautiful, and posts that people walked through were found when everything was done. Step 5 finds those faults on one corner instead of on a whole park.
+
+**The gate for every picture** (step 6). Two noes in a row: stop and look for the fault in the order, not in the painter.
+
+1. `W grid`: the right grid, or it is not used.
+2. Beside the master of its kind, both at 4 to 6x: would you know which one is new?
+3. Long edges fall 1 for every 2 sideways.
+4. A person beside it: is the size right?
+5. Set in: nothing cut off, no seam, nothing left over from what stood there before.
+
+The grey version stays **bare**. One full of furniture boxes ties the painter's hands, and the result looks like boxes.
+
+**One list of things.** Keep one file with every thing in the place: kind, place, size, floor, does it hide people, can one sit on it, does it shine at night. Blocks, depth, walk map, seats and lamps should all be made from it. We had five lists, and most of the late faults were two lists that said different things. (There is no ready tool for this yet.)
 
 ---
 
@@ -142,7 +190,7 @@ The mask is white where something may change, as large as the scene. Outside not
 | **Line between two things** | belongs to the one in front |
 | **Tones** | three or four per material, joints one tone darker |
 | **Large faces** | never empty and never full: long boards, few joints, one knot |
-| **Objects are never drawn by a program.** | A program makes blocks, masks, depth, tones and shadows |
+| **Objects are never drawn by a program.** | A program makes blocks, masks, depth and the light of the whole picture; it does not mirror, recolour or smooth a thing |
 | **Numbers** | `back` prints them. Squares with two colours: up to 6 % good, above 20 % paint again. Lone squares: up to 8 % good, flowers up to 12 % |
 
 ---
@@ -153,7 +201,15 @@ The mask is white where something may change, as large as the scene. Outside not
 - A thing that people stand *in* (a ring bed with a fountain, a chair) is split: back half, person or fountain, front half.
 - **Sitting:** the seat never covers the person. Chair towards us: chair, then person. Chair away from us: seat, person, back rest.
 - **Shadows:** round things a round one, square things a diamond, directly under the thing. Nothing floats.
-- **Night** here is a graded day picture: everything cooler and darker, warm pools at every lamp, glowing glass. A thing that stands across the border between inside and outside gets one light, not two. Lamps at a door also light the step. A real sunset was not made this way.
+- **Seat with its back to us:** the person sits *behind* the back rest. Put their own depth behind it, or they sit on the outside of the chair.
+- **Everything one can walk behind needs its front.** Make a list of kinds and tick them off: posts, ropes, railings, fences, hedges, single trees at the edge, lanterns, arches, bicycles, low walls. In our park six of eleven rope posts and a whole row of trees had none, and nobody saw it in the picture.
+- **Gaps stay open:** you see a person through a railing, a rope or a crown. A fence with filled gaps is a board.
+- **Then let the program look:** `python3 SKILL/scripts/scene_tools.py audit --picture day.png --depth depth.npy --walk walk.npz --person figure.png --out audit.png` puts a person on every place. Pink are crumbs: somebody shines through a hole of one square, or a lone square of leaf hangs on their face. Blue are places where they disappear. Pink along railings and in crowns is right, everywhere else it is a fault.
+- **Sunset and night:** `scene_tools.py light --mood night --picture day.png --lamps lamps.json --lit glass.png --sheet 28,39,64 --out night.png` (and `--mood sunset`). Cooler and darker, rings of warm light at every lamp, the glass of the lamps bright. Equal squares stay equal, so nothing gets soft. Then look for what the day left behind: the shadow of the sun under a roof, sky between branches that stayed light, a thing on the border that got two lights.
+
+![the same corner in the morning, at sunset and at night](../samples/game/three_lights.webp)
+
+- **Movement** (`movement.md`): water glides sideways in its own rows, a fall runs down in its own columns, single petals, a few animals with somewhere to go. Animals follow points on open ground and turn round before things, unless their depth is asked as well. Everything is a function of one clock, so all players see the same.
 - **Then a page to walk in**, before the game (this kit has no ready page for Road 3; how walking, seats and depth work is in `walkable.md`): sit a person on every seat and put all pictures on one sheet, walk 150 random ways, tap like a finger. That found three faults no picture had shown.
 
 ---
@@ -189,9 +245,16 @@ The first three are the ones the maker overlooks and the owner sees at once.
 | Chairs nobody could sit on | only reachability was tested | seat rules, a person on every seat |
 | Arbour larger than the trees | the order asked for "the whole roof" | size against neighbours, structure first |
 | Flowers like stickers | cut and laid down | beds planted in the scene |
+| The same hedge in four styles | every window invented its own | one standard for each kind, section 0 |
+| Hedges, arches and benches painted three times | standards came after the ground | step 3 |
+| People walked through posts, ropes, single trees | fronts were made last, from memory | list of kinds, `audit`, one corner to the end |
+| A bag and a basket stood on after they were taken out | removed by day, not at night | after every change all lights are made anew |
+| A swing and a bicycle were gone after a clean-up | a rule "looks like ground" was too wide | such rules only in named places, compare before and after |
+| Sunset pink all over | colours learnt freely from another picture | few, fixed steps (`light`) |
+| Good from far, blurred again from near | a soft sketch was sent to be "painted clearly" | flat input only |
 
 ---
 
 ## 12. Money
 
-One picture is about US$0.025. A window of ground, a block with several things, a bed: one picture each. Say the number and the sum before you order, and wait for a yes. One answer per order; a weak one is looked at and understood before it is ordered again. Most of our repeats were our own mistakes in the order, not the model's.
+One picture is about US$0.025. Library: 85 pictures. Park: 152, a good part of them second and third tries. With standards first and one corner to the end we count on 95 for a place of that size; hold back ten for the last look. A window of ground, a block with several things, a bed: one picture each. Say the number and the sum before you order, and wait for a yes. One answer per order; a weak one is looked at and understood before it is ordered again. Most of our repeats were our own mistakes in the order, not the model's.
