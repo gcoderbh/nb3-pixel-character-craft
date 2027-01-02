@@ -65,6 +65,36 @@ class WindowTools(unittest.TestCase):
         m[:90] = 0                                     # ten rows too low
         self.assertEqual(w.main(["take", "--scene", s, "--at", "40,20", "--answer", f, "--mask", self.save("m2.png", m), "--out", self.p("o2.png")]), 1)
 
+    def test_boards_lie_on_the_ground(self):
+        for pattern in ("herringbone", "rising", "falling"):
+            a = w.boards((216, 384), pattern=pattern)
+            line = (a == (170, 112, 68)).all(-1)
+            self.assertLess(a[..., 0].mean(0).std(), 6, pattern)          # no upright stripes of one tone
+            self.assertTrue(.08 < line.mean() < .5, (pattern, line.mean()))
+            # two squares sideways and one up or down stays on a joint far more often than two squares straight up
+            up = (line[1:, :-2] & line[:-1, 2:]).sum() / line.sum()
+            down = (line[:-1, :-2] & line[1:, 2:]).sum() / line.sum()
+            stand = (line[:-2] & line[2:]).sum() / line.sum()
+            if pattern != "falling":
+                self.assertGreater(up, stand + .2)
+            if pattern != "rising":
+                self.assertGreater(down, stand + .2)
+
+    def test_boards_only_in_the_mask_and_windows_fit(self):
+        pic = self.save("flat.png", np.zeros((216, 384, 3), "u1") + 90)
+        m = np.zeros((216, 384), "u1")
+        m[50:150, 60:300] = 255
+        f = self.save("floor.png", m)
+        self.assertEqual(w.main(["boards", "--picture", pic, "--mask", f, "--out", self.p("laid.png")]), 0)
+        a = w.rgb(self.p("laid.png"))
+        self.assertTrue((a[m == 0] == 90).all())
+        self.assertFalse((a[m > 0] == 90).all(-1).any())
+        whole = w.boards((216, 384))                      # the same floor seen through a window further right and down
+        part = w.boards((100, 200), at=(-40, -30))
+        self.assertTrue((whole[30:130, 40:240] == part).all())
+        with self.assertRaises(SystemExit):
+            w.main(["boards", "--picture", pic, "--mask", f, "--out", pic])
+
     def test_card_and_beside(self):
         s = self.save("s.png", art(3, 500, 300))
         self.assertEqual(w.main(["card", "--picture", s, "--at", "50,40", "--out", self.p("c.png")]), 0)

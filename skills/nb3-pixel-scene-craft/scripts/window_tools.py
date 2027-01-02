@@ -6,6 +6,7 @@
   back    an answer back to one picture pixel per art pixel, with two marks for its quality
   take    set the painted part into the scene, only inside a mask; says when a thing was cut off by the mask
   beside  a figure of the game next to a thing, enlarged: is the size right?
+  boards  lays floor boards into a flat floor, each one in its place (herringbone or long boards)
 
 Needs numpy and Pillow. Never writes over a file it reads.
 """
@@ -183,6 +184,42 @@ def cmd_beside(o):
     print(f"{o.out}: the figure is {f.height} pixels tall")
 
 
+def boards(shape, at=(0, 0), pattern="herringbone", width=6, colours=((214, 160, 106), (206, 150, 96), (220, 168, 114)), joint=(170, 112, 68)):
+    """A floor of boards that lie on the ground of a 2:1 picture. Every board runs along one of the two ground directions.
+
+    at: a point of the picture where the pattern begins. width: of one board, in art pixels up and down."""
+    yy, xx = np.mgrid[:shape[0], :shape[1]]
+    s, d = yy + .5 - at[1], (xx + .5 - at[0]) / 2
+    w = width / 2                                       # one step of w along a ground axis is w down and 2w sideways
+    a, b = (s + d) / 2 / w, (s - d) / 2 / w             # the two ground axes, counted in boards
+    i, j = np.floor(a).astype(int), np.floor(b).astype(int)
+    fa, fb, e = a - i, b - j, .51 / w                   # e: a joint is one art pixel thick
+    if pattern == "herringbone":                        # boards four times as long as wide, by turns along a and along b
+        k = (i - j) % 8
+        along = k < 4
+        line = np.where(along, (fb < e) | ((k == 0) & (fa < e)), (fa < e) | ((k == 7) & (fb < e)))
+        bi, bj = np.where(along, i - k, i), np.where(along, j, j + k - 7)
+    else:                                               # long boards: "rising" run up to the right, "falling" run down to the right
+        n, f, q = (i, fa, b) if pattern == "rising" else (j, fb, a)
+        t = q / 10 + (n * 7 % 5) * .21                  # ends of neighbours never lie side by side
+        line = (f < e) | (t - np.floor(t) < e / 10)
+        bi, bj = n, np.floor(t).astype(int)
+    mix = (bi * 73856093) ^ (bj * 19349663)             # tones are scattered: in rows they would show as stripes from far
+    out = np.asarray(colours, "u1")[((mix ^ (mix >> 7)) & 0xffff) % len(colours)]
+    out[line] = joint
+    return out
+
+
+def cmd_boards(o):
+    a = rgb(o.picture).copy()
+    m = np.asarray(Image.open(o.mask).convert("L")) > 127
+    if m.shape != a.shape[:2]:
+        raise SystemExit("the mask must be as large as the picture (white = floor)")
+    a[m] = boards(m.shape, pair(o.at, "--at"), o.pattern, o.width)[m]
+    Image.fromarray(a).save(new_file(o.out, o.picture, o.mask))
+    print(f"{o.out}: {o.pattern}, {m.sum()} squares of floor. This is the lay-out for picture 1, not the finished floor")
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     s = p.add_subparsers(dest="cmd", required=True)
@@ -191,6 +228,7 @@ def main(argv=None):
     c = s.add_parser("back"); c.add_argument("--answer", required=True); c.add_argument("--out", required=True); c.set_defaults(f=cmd_back)
     c = s.add_parser("take"); c.add_argument("--scene", required=True, help="the scene as it was SENT"); c.add_argument("--at", required=True); c.add_argument("--answer", required=True); c.add_argument("--mask", required=True); c.add_argument("--limit", type=float, default=.05); c.add_argument("--all", action="store_true", help="everything in the mask, also what did not change"); c.add_argument("--layer", help="the taken part alone, clear background"); c.add_argument("--out", required=True); c.set_defaults(f=cmd_take)
     c = s.add_parser("beside"); c.add_argument("--picture", required=True); c.add_argument("--figure", required=True); c.add_argument("--at", required=True, help="where the feet stand"); c.add_argument("--around", type=int, default=70); c.add_argument("--zoom", type=int, default=6); c.add_argument("--out", required=True); c.set_defaults(f=cmd_beside)
+    c = s.add_parser("boards"); c.add_argument("--picture", required=True); c.add_argument("--mask", required=True, help="white = floor"); c.add_argument("--pattern", choices=("herringbone", "rising", "falling"), default="herringbone"); c.add_argument("--width", type=int, default=6, help="of a board, in art pixels"); c.add_argument("--at", default="0,0", help="keep this the same for all windows of one floor"); c.add_argument("--out", required=True); c.set_defaults(f=cmd_boards)
     o = p.parse_args(argv)
     return o.f(o) or 0
 
